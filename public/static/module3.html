@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 — Core Counseling Skills I — The Counseling Compass</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --cream: #FDF8F0;
+    --warm-white: #FFFDF9;
+    --deep-teal: #1B5E6E;
+    --teal: #2A8099;
+    --light-teal: #C8E6EE;
+    --sage: #7BAD8A;
+    --light-sage: #D6EADB;
+    --coral: #E8735A;
+    --light-coral: #FAE0DA;
+    --gold: #D4A843;
+    --light-gold: #F9F0D8;
+    --plum: #6B3A6E;
+    --light-plum: #E8D4EA;
+    --charcoal: #2C2C2C;
+    --medium-gray: #6B7280;
+    --border: #E5DDD0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.75;
+  }
+
+  /* ======================== COVER PAGE ======================== */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #1B5E6E 0%, #0D3D4A 40%, #1B3A5E 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(212,168,67,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(42,128,153,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    border: 1px solid rgba(212,168,67,0.4);
+    padding: 8px 20px;
+    border-radius: 30px;
+  }
+
+  .cover-compass {
+    font-size: 90px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 20px rgba(212,168,67,0.4));
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .cover h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .cover-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 40px;
+  }
+
+  .cover-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+  }
+
+  .cover-modules {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 700px;
+  }
+
+  .cover-mod {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+    backdrop-filter: blur(10px);
+  }
+
+  .cover-footer {
+    position: absolute;
+    bottom: 30px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+  }
+
+  /* ======================== TOC ======================== */
+  .toc-page {
+    min-height: 100vh;
+    background: var(--warm-white);
+    padding: 80px 60px;
+    border-top: 6px solid var(--deep-teal);
+  }
+
+  .toc-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: var(--deep-teal);
+    margin-bottom: 50px;
+    text-align: center;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .toc-card {
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .toc-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+  .toc-card.m1 { background: linear-gradient(135deg, #C8E6EE, #E8F4F8); }
+  .toc-card.m2 { background: linear-gradient(135deg, #D6EADB, #EAF4EC); }
+  .toc-card.m3 { background: linear-gradient(135deg, #FAE0DA, #FDF0EC); }
+  .toc-card.m4 { background: linear-gradient(135deg, #F9F0D8, #FDF8EC); }
+  .toc-card.m5 { background: linear-gradient(135deg, #E8D4EA, #F4EAF5); }
+  .toc-card.m6 { background: linear-gradient(135deg, #D0E8E0, #E8F4EF); }
+
+  .toc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.3;
+    min-width: 60px;
+  }
+  .toc-card.m1 .toc-num { color: var(--deep-teal); }
+  .toc-card.m2 .toc-num { color: var(--sage); }
+  .toc-card.m3 .toc-num { color: var(--coral); }
+  .toc-card.m4 .toc-num { color: var(--gold); }
+  .toc-card.m5 .toc-num { color: var(--plum); }
+  .toc-card.m6 .toc-num { color: #2E8B57; }
+
+  .toc-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--charcoal);
+  }
+  .toc-text p { font-size: 13px; color: var(--medium-gray); line-height: 1.5; }
+
+  /* ======================== MODULE SECTIONS ======================== */
+  .module {
+    padding: 80px 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .module-break {
+    height: 8px;
+    background: linear-gradient(to right, var(--deep-teal), var(--teal), var(--sage));
+  }
+  .module-break.m2 { background: linear-gradient(to right, #3D8B57, var(--sage), #7BC4A0); }
+  .module-break.m3 { background: linear-gradient(to right, var(--coral), #E89A80, #F5C0A8); }
+  .module-break.m4 { background: linear-gradient(to right, var(--gold), #E8C060, #F5DC90); }
+  .module-break.m5 { background: linear-gradient(to right, var(--plum), #9B60A0, #C09AC5); }
+  .module-break.m6 { background: linear-gradient(to right, #1B7A50, #2E8B57, #50C878); }
+
+  .module-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 50px;
+    padding: 40px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #1B5E6E08, #2A809915);
+    border-left: 5px solid var(--deep-teal);
+  }
+
+  .module-header.m2 { border-color: var(--sage); background: linear-gradient(135deg, #7BAD8A08, #3D8B5715); }
+  .module-header.m3 { border-color: var(--coral); background: linear-gradient(135deg, #E8735A08, #F5A08015); }
+  .module-header.m4 { border-color: var(--gold); background: linear-gradient(135deg, #D4A84308, #E8C06015); }
+  .module-header.m5 { border-color: var(--plum); background: linear-gradient(135deg, #6B3A6E08, #9B60A015); }
+  .module-header.m6 { border-color: #2E8B57; background: linear-gradient(135deg, #2E8B5708, #50C87815); }
+
+  .module-icon { font-size: 70px; min-width: 80px; }
+
+  .module-header-text .module-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .module-header.m2 .module-label { color: var(--sage); }
+  .module-header.m3 .module-label { color: var(--coral); }
+  .module-header.m4 .module-label { color: var(--gold); }
+  .module-header.m5 .module-label { color: var(--plum); }
+  .module-header.m6 .module-label { color: #2E8B57; }
+
+  .module-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .module-header-text p {
+    font-size: 16px;
+    color: var(--medium-gray);
+    max-width: 560px;
+  }
+
+  /* ======================== CONTENT BLOCKS ======================== */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--deep-teal);
+    margin: 50px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--light-teal);
+  }
+  .section-title.sage { color: var(--sage); border-color: var(--light-sage); }
+  .section-title.coral { color: var(--coral); border-color: var(--light-coral); }
+  .section-title.gold { color: var(--gold); border-color: var(--light-gold); }
+  .section-title.plum { color: var(--plum); border-color: var(--light-plum); }
+  .section-title.green { color: #2E8B57; border-color: #D0E8D8; }
+
+  p { margin-bottom: 16px; font-size: 16px; line-height: 1.8; }
+
+  /* ======================== CALLOUT BOXES ======================== */
+  .callout {
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 30px 0;
+    position: relative;
+  }
+
+  .callout-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .callout h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .callout p { margin-bottom: 0; font-size: 15px; }
+
+  .callout.tip {
+    background: var(--light-teal);
+    border-left: 4px solid var(--teal);
+  }
+  .callout.tip h4 { color: var(--deep-teal); }
+
+  .callout.story {
+    background: var(--light-gold);
+    border-left: 4px solid var(--gold);
+  }
+  .callout.story h4 { color: #8B6914; }
+
+  .callout.warning {
+    background: var(--light-coral);
+    border-left: 4px solid var(--coral);
+  }
+  .callout.warning h4 { color: #8B3D28; }
+
+  .callout.insight {
+    background: var(--light-plum);
+    border-left: 4px solid var(--plum);
+  }
+  .callout.insight h4 { color: var(--plum); }
+
+  .callout.quote {
+    background: linear-gradient(135deg, #2C2C2C, #404040);
+    border: none;
+    border-left: 4px solid var(--gold);
+    color: white;
+  }
+  .callout.quote h4 { color: var(--gold); }
+  .callout.quote p { color: rgba(255,255,255,0.9); }
+
+  .callout.green-tip {
+    background: var(--light-sage);
+    border-left: 4px solid var(--sage);
+  }
+  .callout.green-tip h4 { color: #3D6B4F; }
+
+  /* ======================== COMIC BOXES ======================== */
+  .comic-panel {
+    border: 3px solid var(--charcoal);
+    border-radius: 16px;
+    padding: 28px;
+    margin: 30px 0;
+    background: white;
+    position: relative;
+    box-shadow: 4px 4px 0 var(--charcoal);
+  }
+
+  .comic-panel::before {
+    content: '💬 REAL LIFE SCENARIO';
+    position: absolute;
+    top: -14px;
+    left: 20px;
+    background: var(--coral);
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .comic-dialogue { margin: 14px 0; }
+  .comic-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .comic-label.client { color: var(--coral); }
+  .comic-label.counselor { color: var(--deep-teal); }
+
+  .comic-bubble {
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    max-width: 85%;
+    line-height: 1.6;
+  }
+  .comic-bubble.client {
+    background: #FFF3F0;
+    border: 2px solid var(--light-coral);
+    margin-left: auto;
+  }
+  .comic-bubble.counselor {
+    background: #EFF9FC;
+    border: 2px solid var(--light-teal);
+  }
+
+  /* ======================== DIAGRAMS ======================== */
+  .diagram-box {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    margin: 30px 0;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+  }
+
+  .diagram-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--charcoal);
+    margin-bottom: 30px;
+  }
+
+  /* Pyramid diagram */
+  .pyramid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .pyramid-level {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    transition: all 0.3s;
+  }
+  .pyramid-level:hover { transform: scale(1.02); }
+
+  /* Cycle diagram */
+  .cycle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .cycle-item {
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--cream);
+    border: 2px solid var(--border);
+    position: relative;
+  }
+
+  .cycle-item .step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 0 auto 12px;
+    color: white;
+  }
+
+  .cycle-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .cycle-item p { font-size: 12px; color: var(--medium-gray); margin: 0; }
+
+  /* Comparison table */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 15px;
+  }
+
+  .compare-table th {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+  }
+
+  .compare-table td {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: var(--cream); }
+
+  .compare-table th:first-child { background: var(--light-coral); border-radius: 10px 0 0 0; }
+  .compare-table th:last-child { background: var(--light-teal); border-radius: 0 10px 0 0; }
+
+  /* Skills grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 20px 0;
+  }
+
+  .skill-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    border: 2px solid var(--border);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-3px); }
+
+  .skill-card .skill-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+  .skill-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--charcoal);
+  }
+  .skill-card p { font-size: 14px; color: var(--medium-gray); margin: 0; line-height: 1.6; }
+
+  /* Checklist */
+  .checklist {
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .checklist li {
+    padding: 10px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .checklist li:nth-child(odd) { background: rgba(0,0,0,0.02); }
+
+  .check-icon { font-size: 18px; min-width: 24px; margin-top: 1px; }
+
+  /* Chart/stats blocks */
+  .stat-row {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+  }
+
+  .stat-card {
+    flex: 1;
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+    border: 2px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+
+  .stat-card .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-card p { font-size: 13px; color: var(--medium-gray); margin: 0; }
+
+  /* Ethics code card */
+  .ethics-card {
+    border-radius: 14px;
+    padding: 24px;
+    margin: 16px 0;
+    border: 2px solid;
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .ethics-card .e-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .ethics-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .ethics-card p { font-size: 14px; margin: 0; color: var(--medium-gray); }
+
+  /* Session timeline */
+  .timeline {
+    position: relative;
+    padding-left: 50px;
+    margin: 20px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--teal), var(--sage), var(--gold));
+    border-radius: 3px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    padding: 20px 24px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .timeline-item::before {
+    content: attr(data-num);
+    position: absolute;
+    left: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    background: var(--teal);
+  }
+
+  .timeline-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .timeline-item .time-tag {
+    display: inline-block;
+    background: var(--light-teal);
+    color: var(--deep-teal);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+
+  .timeline-item p { font-size: 14px; margin: 0; color: var(--medium-gray); }
+
+  /* Wisdom cards for module 6 */
+  .wisdom-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    margin: 24px 0;
+    position: relative;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .wisdom-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(to right, #2E8B57, #50C878, #90EE90);
+  }
+
+  .wisdom-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .wisdom-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    background: var(--light-sage);
+  }
+
+  .wisdom-author h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .wisdom-author p { font-size: 13px; color: var(--medium-gray); margin: 0; }
+
+  blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--charcoal);
+    border-left: 3px solid var(--gold);
+    padding: 16px 24px;
+    margin: 20px 0;
+    background: var(--light-gold);
+    border-radius: 0 8px 8px 0;
+    line-height: 1.6;
+  }
+
+  /* SOAP note box */
+  .soap-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    margin: 20px 0;
+  }
+
+  .soap-cell {
+    padding: 24px;
+    background: white;
+  }
+
+  .soap-cell:nth-child(1) { background: #EFF9FC; }
+  .soap-cell:nth-child(2) { background: #F0F9EF; }
+  .soap-cell:nth-child(3) { background: #FDF8EC; }
+  .soap-cell:nth-child(4) { background: #F9F0F9; }
+
+  .soap-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+    opacity: 0.4;
+  }
+
+  .soap-cell h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .soap-cell p { font-size: 13px; color: var(--medium-gray); margin: 0; }
+
+  /* Module nav */
+  .module-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+
+  .nav-btn {
+    background: var(--cream);
+    border: 2px solid var(--border);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+
+  .page-divider {
+    text-align: center;
+    color: var(--border);
+    margin: 50px 0;
+    font-size: 24px;
+    letter-spacing: 8px;
+  }
+
+  .highlight-box {
+    background: var(--deep-teal);
+    color: white;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin: 30px 0;
+  }
+
+  .highlight-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--gold);
+  }
+
+  .highlight-box p { color: rgba(255,255,255,0.9); margin: 0; font-size: 15px; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .cover h1 { font-size: 36px; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .module { padding: 40px 24px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .stat-row { flex-direction: column; }
+    .soap-box { grid-template-columns: 1fr; }
+    .cycle-grid { grid-template-columns: 1fr; }
+    .module-header { flex-direction: column; gap: 16px; }
+    .module-icon { font-size: 50px; }
+  }
+</style>
+
+</head>
+<body>
+<nav style="background:#1B5E6E;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.3);">
+  <a href="handbook.html" style="color:#D4A843;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;text-decoration:none;text-transform:uppercase;">🧭 Handbook Home</a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a href="module1.html" style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border-radius:4px;text-decoration:none;background:rgba(255,255,255,0.08);">01</a>
+    <a href="module2.html" style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border-radius:4px;text-decoration:none;background:rgba(255,255,255,0.08);">02</a>
+    <a href="module3.html" style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border-radius:4px;text-decoration:none;background:rgba(255,255,255,0.08);">03</a>
+    <a href="module4.html" style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border-radius:4px;text-decoration:none;background:rgba(255,255,255,0.08);">04</a>
+    <a href="module5.html" style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border-radius:4px;text-decoration:none;background:rgba(255,255,255,0.08);">05</a>
+    <a href="module6.html" style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border-radius:4px;text-decoration:none;background:rgba(255,255,255,0.08);">06</a>
+  </div>
+</nav>
+<div class="module-break m3" id="module3"></div>
+
+<!-- ==================== MODULE 3 ==================== -->
+<div class="module">
+  <div class="module-header m3">
+    <div class="module-icon">🎯</div>
+    <div class="module-header-text">
+      <div class="module-label">Module 03 · The Craft of Connection</div>
+      <h2>Core Counseling Skills I</h2>
+      <p>These are not techniques you perform — they are capacities you develop. The skills in this module form the relational heart of all counseling work.</p>
+    </div>
+  </div>
+
+  <div class="callout tip">
+    <span class="callout-icon">🎭</span>
+    <h4>Skills vs. Techniques — Know the Difference</h4>
+    <p><strong>Skills</strong> are broad capacities (active listening, empathy). <strong>Techniques</strong> are specific tools (a particular reflection, a specific reframe). You build skills first — techniques come out of practiced skills, not the other way around.</p>
+  </div>
+
+  <h3 class="section-title coral">Skill 1 — Active Listening (The Master Skill)</h3>
+
+  <p>Active listening is the foundation of everything. It sounds deceptively simple. It is not.</p>
+
+  <p>Most people listen to <em>respond</em>. A counselor listens to <em>understand</em>. This is a profound shift. When you're truly listening, you are not thinking about what to say next. You are fully present with what is being said — the words, the pauses, the emotion underneath the words, the body language, the contradictions.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">👂 The Four Layers of Active Listening</div>
+    <div class="pyramid">
+      <div class="pyramid-level" style="width: 220px; background: #E8735A;">📖 The Story — WHAT they're saying</div>
+      <div class="pyramid-level" style="width: 310px; background: #E89A80;">💭 The Meaning — WHY it matters to them</div>
+      <div class="pyramid-level" style="width: 400px; background: #F0B59A;">❤️ The Feeling — WHAT they're emotionally carrying</div>
+      <div class="pyramid-level" style="width: 490px; background: #F5D0C0;">🤫 The Unsaid — what they're NOT saying yet</div>
+    </div>
+    <p style="text-align:center; margin-top:16px; font-size:13px; color:var(--medium-gray)">The deeper you listen, the more you hear. The more you hear, the more the client feels understood.</p>
+  </div>
+
+  <h3 class="section-title coral">Skill 2 — Empathy (The Heart of the Work)</h3>
+
+  <p>Empathy is often confused with sympathy. They are not the same thing, and the difference changes everything.</p>
+
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>😢 Sympathy</th>
+        <th>❤️ Empathy</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>"I feel so sorry for you."</td>
+        <td>"I'm trying to understand what you're feeling."</td>
+      </tr>
+      <tr>
+        <td>Positions you above the client (you're okay, they're not)</td>
+        <td>Positions you alongside the client (I'm with you in this)</td>
+      </tr>
+      <tr>
+        <td>"At least you still have..." / "Silver lining..."</td>
+        <td>"That sounds incredibly painful. Tell me more."</td>
+      </tr>
+      <tr>
+        <td>Can make the client feel pitied</td>
+        <td>Makes the client feel understood and less alone</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout story">
+    <span class="callout-icon">📖</span>
+    <h4>The Empathy Test — Try This</h4>
+    <p>A client says: <em>"My mother passed away last month. I didn't cry at the funeral. I just felt... nothing. And now I feel so guilty about it."</em><br><br>
+    <strong>Sympathetic response:</strong> "I'm so sorry for your loss. But everyone grieves differently — you shouldn't feel guilty."<br><br>
+    <strong>Empathic response:</strong> "There was silence where tears were supposed to be, and now that silence has turned into guilt. That sounds like a really lonely place to be."<br><br>
+    Feel the difference? The empathic response enters the client's emotional world. The sympathetic response tries to fix it from outside.</p>
+  </div>
+
+  <h3 class="section-title coral">Skill 3 — Non-Verbal Communication</h3>
+
+  <p>Research by Albert Mehrabian suggests that communication is <strong>55% body language, 38% tone of voice, and only 7% the actual words.</strong> In counseling, this means you are communicating constantly — even in silence.</p>
+
+  <div class="skills-grid">
+    <div class="skill-card" style="border-color: var(--light-coral)">
+      <span class="skill-icon">👁️</span>
+      <h4>Eye Contact</h4>
+      <p>Warm, steady eye contact communicates presence. Avoid staring (unsettling) or avoiding (signals discomfort). Aim for natural, warm connection — about 60-70% of the time is a comfortable balance.</p>
+    </div>
+    <div class="skill-card" style="border-color: var(--light-coral)">
+      <span class="skill-icon">🪑</span>
+      <h4>Body Posture</h4>
+      <p>Slightly leaning forward communicates engagement. Crossed arms can signal defensiveness. An open posture invites openness. Mirror your client slightly — not robotically, but naturally.</p>
+    </div>
+    <div class="skill-card" style="border-color: var(--light-coral)">
+      <span class="skill-icon">😊</span>
+      <h4>Facial Expression</h4>
+      <p>Your face must match the emotional temperature of the room. Smiling when a client shares grief is disorienting. A still, soft expression during pain communicates: "I can hold this with you."</p>
+    </div>
+    <div class="skill-card" style="border-color: var(--light-coral)">
+      <span class="skill-icon">🎙️</span>
+      <h4>Vocal Tone & Pace</h4>
+      <p>Slow down when things get heavy. A rushed voice signals anxiety. Your tone should be warm and calm — even when the content isn't. You are the regulated one in the room.</p>
+    </div>
+    <div class="skill-card" style="border-color: var(--light-coral)">
+      <span class="skill-icon">⏸️</span>
+      <h4>Use of Silence</h4>
+      <p>Silence is not failure. It is space. When a client goes quiet after something meaningful, resist the urge to fill it. Count to 5 in your head. You'll often be amazed what emerges when you wait.</p>
+    </div>
+    <div class="skill-card" style="border-color: var(--light-coral)">
+      <span class="skill-icon">📏</span>
+      <h4>Physical Space</h4>
+      <p>The physical distance between you matters. Too close and people feel crowded. Too far and there's disconnection. Typically 4-5 feet works well — close enough for warmth, far enough for safety.</p>
+    </div>
+  </div>
+
+  <div class="callout warning">
+    <span class="callout-icon">🎭</span>
+    <h4>The Congruence Test</h4>
+    <p>Are your words, tone, and body language saying the same thing? If your mouth says "I'm listening" but your eyes are drifting to the clock, your client will believe your eyes. Incongruence destroys trust silently. Every. Time.</p>
+  </div>
+
+  <h3 class="section-title coral">Skill 4 — Reflection of Feeling</h3>
+
+  <p>Reflecting feelings is one of the most powerful micro-skills in counseling. It involves naming the emotion the client appears to be experiencing — not to label them, but to communicate that you see them.</p>
+
+  <div class="comic-panel">
+    <div class="comic-dialogue">
+      <span class="comic-label client">CLIENT</span>
+      <div class="comic-bubble client">"I've been working at this job for 7 years and they just gave the promotion to someone who joined last year. I don't even... I just... I don't know."</div>
+    </div>
+    <div class="comic-dialogue">
+      <span class="comic-label counselor">COUNSELOR (Reflecting feeling)</span>
+      <div class="comic-bubble counselor">"It sounds like there's a real sense of betrayal there — like your years of investment weren't seen or valued."</div>
+    </div>
+    <div class="comic-dialogue">
+      <span class="comic-label client">CLIENT</span>
+      <div class="comic-bubble client">"Yes! Exactly. Betrayal is exactly the word. I've given so much..."</div>
+    </div>
+    <div style="margin-top:12px; font-size:13px; color:var(--medium-gray); padding:12px; background:var(--cream); border-radius:8px;">
+      💡 When you name a feeling accurately, the client often says "Yes — exactly." That moment of being truly seen is therapeutic in itself.
+    </div>
+  </div>
+
+  <h3 class="section-title coral">Skill 5 — Paraphrasing & Summarizing</h3>
+
+  <p><strong>Paraphrasing</strong> is reflecting back the <em>content</em> of what was said in different words. It shows you heard them, checks your understanding, and helps the client hear themselves.</p>
+
+  <p><strong>Summarizing</strong> is pulling together the themes from larger chunks of conversation or across sessions. It organizes the work, validates the client's experience, and creates a shared map of where you've been.</p>
+
+  <ul class="checklist">
+    <li><span class="check-icon">✏️</span><strong>Good paraphrase starter:</strong> "So if I'm hearing you right, what you're saying is..."</li>
+    <li><span class="check-icon">✏️</span><strong>Good paraphrase starter:</strong> "It sounds like what you experienced was..."</li>
+    <li><span class="check-icon">📚</span><strong>Good summary starter:</strong> "We've covered a lot today. What I'm taking away is..."</li>
+    <li><span class="check-icon">📚</span><strong>Good summary starter:</strong> "Looking at what you've shared over the last few weeks, there seems to be a pattern of..."</li>
+  </ul>
+
+  <h3 class="section-title coral">Skill 6 — Warmth, Genuineness & Unconditional Positive Regard</h3>
+
+  <p>Carl Rogers, the father of Person-Centred Counseling, identified three core conditions for therapeutic change. These are not add-ons to skill. They ARE the skill:</p>
+
+  <div class="stat-row">
+    <div class="stat-card">
+      <span class="stat-num" style="font-size:32px; color: var(--teal)">🌡️</span>
+      <strong style="display:block; font-family: 'Playfair Display', serif; margin: 8px 0;">Warmth</strong>
+      <p>A genuine caring for the client as a human being — not because of what they do or believe, but simply because they exist</p>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" style="font-size:32px; color: var(--sage)">🪞</span>
+      <strong style="display:block; font-family: 'Playfair Display', serif; margin: 8px 0;">Genuineness</strong>
+      <p>Being authentically yourself in the role — not performing "counselor." Clients can smell inauthenticity from a mile away.</p>
+    </div>
+    <div class="stat-card">
+      <span class="stat-num" style="font-size:32px; color: var(--gold)">💛</span>
+      <strong style="display:block; font-family: 'Playfair Display', serif; margin: 8px 0;">Unconditional Positive Regard</strong>
+      <p>Accepting the client fully — their choices, their flaws, their mess — without judgment or conditions</p>
+    </div>
+  </div>
+
+  <div class="callout quote">
+    <span class="callout-icon">✨</span>
+    <h4>From Carl Rogers</h4>
+    <p>"The curious paradox is that when I accept myself just as I am, then I can change." The same is true for your clients — when they feel accepted as they are, they become free to grow.</p>
+  </div>
+
+  <div class="module-nav">
+    <a class="nav-btn" href="module2.html">← Module 2</a>
+    <a class="nav-btn" href="module4.html">Next: Core Skills II →</a>
+  </div>
+</div>
+
+
+<div style="background:#2C2C2C;color:rgba(255,255,255,0.5);text-align:center;padding:40px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;">
+  THE COUNSELING COMPASS · A HANDBOOK FOR EMERGING MENTAL HEALTH PROFESSIONALS<br>
+  <span style="color:#D4A843;margin-top:8px;display:block;">🧭 Project MHTAI · Sangath</span>
+</div>
+</body>
+</html>

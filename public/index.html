@@ -1,0 +1,3045 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project MHTAI — Sangath Mental Health Training</title>
+
+  <!--
+  ════════════════════════════════════════════════════════════
+  PROJECT MHTAI — Main Frontend File
+  Sangath Intramural Grant Initiative
+
+  DEVELOPER NOTES:
+  ─────────────────────────────────────────────────────────────
+  FILE STRUCTURE (everything is in this single file):
+    1. HEAD     — Google Fonts import, all CSS styles
+    2. BODY     — Navigation + 3 page sections (HTML)
+    3. SCRIPT   — All JavaScript logic
+
+  THREE PAGES:
+    Page 1 (#page1) — About / Landing
+    Page 2 (#page2) — Video Modules dashboard
+    Page 3 (#page3) — AI Practice chat interface
+
+  TO ADD/EDIT MODULES:
+    Search for "MODULES CONFIG" in the SCRIPT section.
+    All module data lives in the MODULES array — edit there.
+
+  TO ADD/EDIT SCENARIOS:
+    Search for "SCENARIOS CONFIG" in the SCRIPT section.
+    All scenario data lives in the SCENARIOS array — edit there.
+
+  TO CONNECT CHATGPT API:
+    Search for "API INTEGRATION" in the SCRIPT section.
+    Replace the sendMsg() function with the API version.
+    The backend server (server.js) handles the actual API call.
+
+  COLOR SYSTEM (CSS variables in :root):
+    --accent      blue accent (#4f8eff)
+    --accent2     lighter blue (#7eb8ff)
+    --bg          page background (near black)
+    --s1/s2/s3    surface layers (dark navy shades)
+    --w           text white (#eef2ff)
+    --gold        Sangath badge gold (#c9a84c)
+
+  FONTS:
+    DM Serif Display  — headings (elegant serif)
+    DM Sans           — body text (clean, readable)
+    JetBrains Mono    — labels, badges, monospace elements
+  ════════════════════════════════════════════════════════════
+  -->
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@300;400;500&display=swap"
+    rel="stylesheet">
+
+  <style>
+    /* ════════════════════════════════════════════════════════════
+   RESET & CSS VARIABLES
+════════════════════════════════════════════════════════════ */
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      /* Backgrounds — from darkest to lighter surface */
+      --bg: #06080f;
+      --s1: #0d1120;
+      --s2: #131928;
+      --s3: #1a2235;
+
+      /* Accent blue — primary brand color */
+      --accent: #4f8eff;
+      --accent2: #7eb8ff;
+      --accent-dim: rgba(79, 142, 255, 0.15);
+      --accent-border: rgba(79, 142, 255, 0.3);
+
+      /* Text */
+      --w: #eef2ff;
+      --dim: rgba(238, 242, 255, 0.55);
+      --dimmer: rgba(238, 242, 255, 0.28);
+
+      /* Gold — used for Sangath badge */
+      --gold: #c9a84c;
+      --gold-dim: rgba(201, 168, 76, 0.18);
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--w);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 400;
+      overflow-x: hidden;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   NAVIGATION BAR
+   Fixed at top. Contains logo, Sangath badge, page tabs.
+════════════════════════════════════════════════════════════ */
+
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 200;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2rem;
+      background: rgba(6, 8, 15, 0.95);
+      backdrop-filter: blur(24px);
+      border-bottom: 1px solid rgba(79, 142, 255, 0.12);
+    }
+
+    /* Left side of nav: logo + Sangath tag */
+    .nav-left {
+      display: flex;
+      align-items: center;
+      gap: 1.8rem;
+    }
+
+    /* Gold badge — "Sangath Intramural Grant Initiative" */
+    .sangath-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gold);
+      padding: 4px 10px;
+      border: 1px solid var(--gold-dim);
+      background: var(--gold-dim);
+      white-space: nowrap;
+    }
+
+    /* Project MHTAI wordmark */
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 20px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--w);
+    }
+
+    .logo .logo-accent {
+      color: var(--accent);
+    }
+
+    /* Page navigation tabs */
+    .nav-tabs {
+      display: flex;
+      gap: 2px;
+    }
+
+    .nav-tab {
+      padding: 7px 20px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--dimmer);
+      cursor: pointer;
+      transition: all 0.25s;
+      border-radius: 4px;
+    }
+
+    .nav-tab:hover {
+      color: var(--dim);
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    .nav-tab.active {
+      color: var(--w);
+      border-color: var(--accent-border);
+      background: var(--accent-dim);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   PAGE SYSTEM
+   Only one page visible at a time. JS toggles .active class.
+════════════════════════════════════════════════════════════ */
+
+    .page {
+      display: none;
+      min-height: 100vh;
+      padding-top: 64px;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   PAGE 1 — ABOUT / LANDING
+════════════════════════════════════════════════════════════ */
+
+    /* Hero: two-column split layout */
+    .p1-hero {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Animated dot grid background — subtle blue lines */
+    .p1-hero-bg {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(79, 142, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(79, 142, 255, 0.04) 1px, transparent 1px);
+      background-size: 60px 60px;
+      animation: gridShift 20s linear infinite;
+    }
+
+    @keyframes gridShift {
+      from {
+        background-position: 0 0;
+      }
+
+      to {
+        background-position: 60px 60px;
+      }
+    }
+
+    /* Blue glow effect top-left */
+    .p1-hero-glow {
+      position: absolute;
+      width: 700px;
+      height: 700px;
+      background: radial-gradient(ellipse, rgba(79, 142, 255, 0.08) 0%, transparent 70%);
+      top: -200px;
+      left: -100px;
+      pointer-events: none;
+    }
+
+    /* Left column — title, description, CTA button */
+    .p1-left {
+      padding: 5rem 3.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      border-right: 1px solid rgba(79, 142, 255, 0.08);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Small label above the title */
+    .eyebrow {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .eyebrow::before {
+      content: '';
+      width: 28px;
+      height: 1px;
+      background: var(--accent);
+      opacity: 0.5;
+    }
+
+    /* Main headline */
+    .p1-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 5vw, 5.2rem);
+      font-weight: 400;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      margin-bottom: 2rem;
+    }
+
+    .p1-title em {
+      font-style: italic;
+      color: var(--accent2);
+    }
+
+    /* Subtitle paragraph */
+    .p1-desc {
+      font-size: 16px;
+      color: var(--dim);
+      line-height: 1.85;
+      font-weight: 300;
+      max-width: 480px;
+      margin-bottom: 3.5rem;
+    }
+
+    /* Primary CTA button — blue with glow */
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 18px 42px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 0 32px rgba(79, 142, 255, 0.35);
+      width: fit-content;
+    }
+
+    .btn-primary:hover {
+      background: #5f9bff;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 48px rgba(79, 142, 255, 0.5);
+    }
+
+    .btn-primary .arrow {
+      font-size: 20px;
+      transition: transform 0.2s;
+    }
+
+    .btn-primary:hover .arrow {
+      transform: translateX(4px);
+    }
+
+    /* Right column — statistics panel */
+    .p1-right {
+      padding: 4rem 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .stat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .stat-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2rem 0;
+      border-bottom: 1px solid rgba(79, 142, 255, 0.1);
+    }
+
+    .stat-row:first-child {
+      border-top: 1px solid rgba(79, 142, 255, 0.1);
+    }
+
+    .stat-big {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.8rem;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      color: var(--accent2);
+    }
+
+    .stat-info {
+      text-align: right;
+    }
+
+    .stat-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .stat-info p {
+      font-size: 12px;
+      color: var(--dimmer);
+      font-weight: 400;
+      max-width: 210px;
+      line-height: 1.5;
+    }
+
+    /* Three-panel photo strip below hero */
+    .p1-visual-strip {
+      border-top: 1px solid rgba(79, 142, 255, 0.08);
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      height: 260px;
+      overflow: hidden;
+    }
+
+    .vs-img {
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Gradient overlay darkens bottom of photos */
+    .vs-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, rgba(6, 8, 15, 0.85));
+    }
+
+    /* DEVELOPER: Replace these Unsplash URLs with your own photos */
+    .vs-img:nth-child(1) {
+      background-image: url('https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=600&q=80');
+      border-right: 1px solid rgba(79, 142, 255, 0.08);
+    }
+
+    .vs-img:nth-child(2) {
+      background-image: url('https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?w=900&q=80');
+    }
+
+    .vs-img:nth-child(3) {
+      background-image: url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&q=80');
+      border-left: 1px solid rgba(79, 142, 255, 0.08);
+    }
+
+    .vs-caption {
+      position: absolute;
+      bottom: 1rem;
+      left: 1rem;
+      z-index: 1;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--dimmer);
+    }
+
+    /* "How it works" four-step section */
+    .p1-how {
+      padding: 5rem 3rem;
+      background: var(--s1);
+      border-top: 1px solid rgba(79, 142, 255, 0.08);
+    }
+
+    .sec-head {
+      display: flex;
+      align-items: baseline;
+      gap: 1.5rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .sec-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .sec-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+    }
+
+    /* Four-column flow grid */
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 2px;
+      background: rgba(79, 142, 255, 0.06);
+      border: 1px solid rgba(79, 142, 255, 0.1);
+    }
+
+    .flow-step {
+      padding: 2.5rem 2rem;
+      background: var(--s1);
+      transition: background 0.2s;
+      position: relative;
+    }
+
+    .flow-step:hover {
+      background: var(--s2);
+    }
+
+    /* Blue top border that animates on hover */
+    .flow-step::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .flow-step:hover::before {
+      opacity: 1;
+    }
+
+    .flow-dot {
+      width: 52px;
+      height: 52px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-dim);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: var(--accent2);
+      margin-bottom: 1.5rem;
+    }
+
+    .flow-step h4 {
+      font-size: 15px;
+      font-weight: 600;
+      margin-bottom: 8px;
+    }
+
+    .flow-step p {
+      font-size: 13px;
+      color: var(--dimmer);
+      line-height: 1.7;
+      font-weight: 400;
+    }
+
+    /* Bottom CTA strip on page 1 */
+    .p1-cta {
+      padding: 5rem 3rem;
+      background: linear-gradient(135deg, var(--s2) 0%, var(--s1) 100%);
+      border-top: 1px solid rgba(79, 142, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .p1-cta h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2.2rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .p1-cta p {
+      font-size: 14px;
+      color: var(--dim);
+      font-weight: 400;
+    }
+
+    /* Outlined secondary button */
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      padding: 14px 30px;
+      border: 1px solid var(--accent-border);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .btn-outline:hover {
+      background: var(--accent-dim);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   PAGE 2 — VIDEO MODULES
+════════════════════════════════════════════════════════════ */
+
+    /* Page 2 header section */
+    .p2-hero {
+      padding: 4rem 3rem;
+      background: var(--s1);
+      border-bottom: 1px solid rgba(79, 142, 255, 0.1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .p2-hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 70% 50%, rgba(79, 142, 255, 0.07) 0%, transparent 60%);
+    }
+
+    .p2-hero-inner {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+
+    .p2-hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3.2rem;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+    }
+
+    .p2-hero h1 em {
+      font-style: italic;
+      color: var(--accent2);
+    }
+
+    .p2-hero-right {
+      text-align: right;
+    }
+
+    .p2-hero-right p {
+      font-size: 14px;
+      color: var(--dim);
+      max-width: 300px;
+      line-height: 1.7;
+    }
+
+    /* Progress bar strip */
+    .p2-progress-bar-wrap {
+      padding: 1.5rem 3rem;
+      border-bottom: 1px solid rgba(79, 142, 255, 0.1);
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      background: var(--bg);
+    }
+
+    .p2-progress-bar-wrap span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--dimmer);
+      white-space: nowrap;
+    }
+
+    .prog-track {
+      flex: 1;
+      height: 3px;
+      background: rgba(79, 142, 255, 0.1);
+    }
+
+    .prog-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--accent2));
+      width: 0%;
+      /* DEVELOPER: update dynamically based on completed modules */
+      transition: width 0.6s ease;
+    }
+
+    /* Featured module panel — shown when a module card is clicked */
+    .p2-featured {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      border-bottom: 1px solid rgba(79, 142, 255, 0.1);
+      min-height: 420px;
+    }
+
+    .p2-video-wrap {
+      position: relative;
+      background: var(--s1);
+      border-right: 1px solid rgba(79, 142, 255, 0.1);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .p2-video-thumb {
+      width: 100%;
+      height: 100%;
+      min-height: 360px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      position: relative;
+      overflow: hidden;
+      background: var(--s2);
+    }
+
+    /* Background image for the featured module thumbnail */
+    .thumb-img {
+      position: absolute;
+      inset: 0;
+      background-image: url('https://images.unsplash.com/photo-1516321497487-e288fb19713f?w=900&q=80');
+      background-size: cover;
+      background-position: center;
+      filter: brightness(0.25) saturate(0.5);
+      transition: filter 0.4s;
+    }
+
+    .p2-video-wrap:hover .thumb-img {
+      filter: brightness(0.35) saturate(0.7);
+    }
+
+    /* Circular play button */
+    .play-btn {
+      width: 72px;
+      height: 72px;
+      border: 1px solid rgba(79, 142, 255, 0.5);
+      background: rgba(6, 8, 15, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      color: var(--accent2);
+      position: relative;
+      z-index: 1;
+      transition: background 0.2s, transform 0.2s, border-color 0.2s;
+      border-radius: 50%;
+    }
+
+    .p2-video-wrap:hover .play-btn {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      transform: scale(1.08);
+    }
+
+    .video-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Right side of featured panel — module info */
+    .p2-feat-info {
+      padding: 3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .feat-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      padding: 5px 12px;
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-dim);
+      display: inline-block;
+      margin-bottom: 1.5rem;
+      border-radius: 3px;
+    }
+
+    .p2-feat-info h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.8rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 1rem;
+    }
+
+    .p2-feat-info p {
+      font-size: 14px;
+      color: var(--dim);
+      line-height: 1.85;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .module-meta {
+      display: flex;
+      gap: 2rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .meta-item {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dimmer);
+    }
+
+    .meta-item strong {
+      color: var(--w);
+      display: block;
+      font-size: 16px;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: 0;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+
+    /* Large gradient "Start AI Training" button */
+    .btn-ai-train {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--accent) 0%, #6f6bff 100%);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      padding: 20px 48px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.25s;
+      box-shadow: 0 4px 40px rgba(79, 142, 255, 0.4);
+    }
+
+    .btn-ai-train:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 60px rgba(79, 142, 255, 0.6);
+    }
+
+    .btn-ai-train .ai-icon {
+      font-size: 22px;
+    }
+
+    /* ── Module cards grid ──
+   DEVELOPER: Grid is set to 5 columns (one per module).
+   Change repeat(5, 1fr) to repeat(6, 1fr) when adding a 6th module.
+*/
+    .p2-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 1px;
+      background: rgba(79, 142, 255, 0.06);
+      border-bottom: 1px solid rgba(79, 142, 255, 0.1);
+    }
+
+    .mod-card-v {
+      background: var(--bg);
+      cursor: pointer;
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .mod-card-v:hover {
+      background: var(--s1);
+    }
+
+    .mod-card-v.locked {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    /* Module thumbnail — uses background images */
+    .mod-thumb {
+      height: 160px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* DEVELOPER: Replace Unsplash URLs with your own images or video thumbnails */
+    .mod-thumb-1 {
+      background-image: url('https://images.unsplash.com/photo-1573497620053-ea5300f94f21?w=500&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .mod-thumb-2 {
+      background-image: url('https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=500&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .mod-thumb-3 {
+      background-image: url('https://images.unsplash.com/photo-1606761568499-6d2451b23c66?w=500&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .mod-thumb-4 {
+      background-image: url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=500&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .mod-thumb-5 {
+      background-image: url('https://images.unsplash.com/photo-1531545514256-b1400bc00f31?w=500&q=80');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .mod-thumb-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, rgba(6, 8, 15, 0.3) 0%, rgba(6, 8, 15, 0.7) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .mod-num-badge {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      font-style: italic;
+      color: rgba(238, 242, 255, 0.25);
+    }
+
+    /* Small circular play button on each module card */
+    .mod-play {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      width: 32px;
+      height: 32px;
+      background: rgba(79, 142, 255, 0.2);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--accent2);
+      z-index: 1;
+      transition: background 0.15s;
+      border-radius: 50%;
+    }
+
+    .mod-card-v:hover .mod-play {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .mod-info {
+      padding: 1.3rem 1.5rem;
+      flex: 1;
+    }
+
+    .mod-info .mod-tag-v {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .mod-info h4 {
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+
+    .mod-info p {
+      font-size: 11px;
+      color: var(--dimmer);
+      line-height: 1.5;
+      font-weight: 400;
+    }
+
+    .mod-footer {
+      padding: 0.8rem 1.5rem;
+      border-top: 1px solid rgba(79, 142, 255, 0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .mod-dur {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--dimmer);
+    }
+
+    .mod-status {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 8px;
+      border: 1px solid rgba(79, 142, 255, 0.2);
+      color: var(--dimmer);
+      border-radius: 3px;
+    }
+
+    /* Green = done, Blue = in progress, default = locked */
+    .mod-status.done {
+      border-color: rgba(79, 220, 140, 0.4);
+      color: rgba(79, 220, 140, 0.8);
+      background: rgba(79, 220, 140, 0.08);
+    }
+
+    .mod-status.prog {
+      border-color: var(--accent-border);
+      color: var(--accent2);
+      background: var(--accent-dim);
+    }
+
+    /* Bottom CTA on page 2 */
+    .p2-ai-cta {
+      padding: 4rem 3rem;
+      background: linear-gradient(135deg, var(--s1) 0%, var(--s2) 50%, rgba(79, 142, 255, 0.05) 100%);
+      border-top: 1px solid rgba(79, 142, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+
+    .p2-ai-cta-text h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .p2-ai-cta-text p {
+      font-size: 14px;
+      color: var(--dim);
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   PAGE 3 — AI PRACTICE INTERFACE
+   Three-column layout: [Scenarios | Chat | Feedback]
+════════════════════════════════════════════════════════════ */
+
+    .p3-layout {
+      display: grid;
+      grid-template-columns: 270px 1fr 300px;
+      height: calc(100vh - 64px);
+      overflow: hidden;
+    }
+
+    /* ── Left column: scenario selector ── */
+    .p3-left {
+      background: var(--s1);
+      border-right: 1px solid rgba(79, 142, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .panel-top {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid rgba(79, 142, 255, 0.1);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .scenario-list {
+      overflow-y: auto;
+      flex: 1;
+    }
+
+    /* Individual scenario item */
+    .scenario-item {
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid rgba(79, 142, 255, 0.06);
+      cursor: pointer;
+      transition: background 0.15s;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .scenario-item:hover {
+      background: var(--s2);
+    }
+
+    .scenario-item.active {
+      background: var(--s2);
+      border-left: 2px solid var(--accent);
+    }
+
+    .scenario-item h5 {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .scenario-item .sc-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dimmer);
+    }
+
+    /* Difficulty badge: green=easy, amber=medium, red=hard */
+    .sc-diff {
+      display: inline-block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border: 1px solid;
+      margin-top: 4px;
+      width: fit-content;
+      border-radius: 3px;
+    }
+
+    .sc-diff.easy {
+      color: rgba(100, 220, 140, 0.8);
+      border-color: rgba(100, 220, 140, 0.25);
+      background: rgba(100, 220, 140, 0.08);
+    }
+
+    .sc-diff.med {
+      color: rgba(250, 190, 90, 0.8);
+      border-color: rgba(250, 190, 90, 0.25);
+      background: rgba(250, 190, 90, 0.08);
+    }
+
+    .sc-diff.hard {
+      color: rgba(255, 100, 100, 0.8);
+      border-color: rgba(255, 100, 100, 0.25);
+      background: rgba(255, 100, 100, 0.08);
+    }
+
+    /* New session button at the bottom of left panel */
+    .new-session-btn {
+      margin: 1rem;
+      padding: 10px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: all 0.2s;
+      border-radius: 4px;
+    }
+
+    .new-session-btn:hover {
+      background: rgba(79, 142, 255, 0.25);
+    }
+
+    /* ── Center column: chat window ── */
+    .p3-center {
+      display: flex;
+      flex-direction: column;
+      background: var(--bg);
+      overflow: hidden;
+    }
+
+    /* Chat header — shows current client name and live indicator */
+    .chat-header {
+      padding: 1.2rem 1.5rem;
+      border-bottom: 1px solid rgba(79, 142, 255, 0.1);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--s1);
+    }
+
+    .client-chip {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .avatar {
+      width: 40px;
+      height: 40px;
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 14px;
+      color: var(--accent2);
+      border-radius: 50%;
+    }
+
+    .client-chip h5 {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .client-chip span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dimmer);
+    }
+
+    /* Pulsing green dot — "Session Active" indicator */
+    .live-badge {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dimmer);
+    }
+
+    .live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(79, 220, 140, 0.8);
+      animation: blink 1.8s infinite;
+    }
+
+    @keyframes blink {
+
+      0%,
+      100% {
+        opacity: 1
+      }
+
+      50% {
+        opacity: 0.25
+      }
+    }
+
+    /* Scrollable message area */
+    .msgs {
+      flex: 1;
+      overflow-y: auto;
+      padding: 2rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .msgs::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .msgs::-webkit-scrollbar-thumb {
+      background: rgba(79, 142, 255, 0.2);
+    }
+
+    /* Message bubbles */
+    .msg-block {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .msg-block.client {
+      align-items: flex-start;
+    }
+
+    /* client messages — left aligned */
+    .msg-block.trainee {
+      align-items: flex-end;
+    }
+
+    /* trainee messages — right aligned */
+    .msg-who {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dimmer);
+    }
+
+    .bubble {
+      max-width: 72%;
+      padding: 12px 16px;
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.7;
+      border-radius: 8px;
+    }
+
+    .msg-block.client .bubble {
+      background: var(--s2);
+      border: 1px solid rgba(79, 142, 255, 0.1);
+    }
+
+    .msg-block.trainee .bubble {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    /* System intro message — centered, subtle styling */
+    .msg-block.system-intro {
+      align-items: center;
+      margin: 1.5rem 0;
+      gap: 0;
+    }
+
+    .msg-block.system-intro .bubble {
+      max-width: 85%;
+      padding: 1rem 1.5rem;
+      background: rgba(79, 142, 255, 0.08);
+      border: 1px solid rgba(79, 142, 255, 0.15);
+      border-radius: 6px;
+      text-align: left;
+      font-size: 13px;
+      color: var(--dim);
+    }
+
+    .msg-block.system-intro .bubble strong {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Typing indicator — three animated dots */
+    .typing-indicator {
+      display: none;
+      align-items: flex-start;
+      gap: 4px;
+      padding: 0 1.5rem 0.5rem;
+    }
+
+    .typing-indicator.visible {
+      display: flex;
+    }
+
+    .typing-dots {
+      background: var(--s2);
+      border: 1px solid rgba(79, 142, 255, 0.1);
+      padding: 11px 16px;
+      display: flex;
+      gap: 4px;
+      align-items: center;
+      border-radius: 8px;
+    }
+
+    .typing-dots span {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--dimmer);
+      animation: dot-bounce 1.2s infinite;
+    }
+
+    .typing-dots span:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-dots span:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes dot-bounce {
+
+      0%,
+      80%,
+      100% {
+        transform: translateY(0)
+      }
+
+      40% {
+        transform: translateY(-5px)
+      }
+    }
+
+    /* Text input + send button row */
+    .input-row {
+      padding: 1rem 1.5rem;
+      border-top: 1px solid rgba(79, 142, 255, 0.1);
+      display: flex;
+      gap: 10px;
+      background: var(--s1);
+    }
+
+    .chat-in {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid rgba(79, 142, 255, 0.2);
+      color: var(--w);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 14px;
+      font-weight: 400;
+      padding: 11px 16px;
+      outline: none;
+      transition: border-color 0.2s;
+      border-radius: 6px;
+    }
+
+    .chat-in::placeholder {
+      color: var(--dimmer);
+    }
+
+    .chat-in:focus {
+      border-color: rgba(79, 142, 255, 0.5);
+    }
+
+    .send {
+      padding: 0 18px;
+      height: 44px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 18px;
+      transition: opacity 0.2s;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .send:hover {
+      opacity: 0.85;
+    }
+
+    /* ── Right column: feedback panel ── */
+    .p3-right {
+      background: var(--s1);
+      border-left: 1px solid rgba(79, 142, 255, 0.1);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .fb-section {
+      border-bottom: 1px solid rgba(79, 142, 255, 0.1);
+    }
+
+    .fb-section-head {
+      padding: 1rem 1.5rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      border-bottom: 1px solid rgba(79, 142, 255, 0.08);
+      background: rgba(79, 142, 255, 0.04);
+    }
+
+    /* Score items and bars — REMOVED */
+    /* Live skill scores functionality has been replaced with end-of-session report */
+
+    /* End Chat button */
+    .end-chat-btn {
+      margin: 1rem 1.5rem;
+      padding: 14px;
+      background: linear-gradient(135deg, var(--accent) 0%, #6f6bff 100%);
+      color: #fff;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+      transition: all 0.25s;
+      box-shadow: 0 2px 20px rgba(79, 142, 255, 0.3);
+      width: calc(100% - 3rem);
+    }
+
+    .end-chat-btn:hover {
+      box-shadow: 0 4px 30px rgba(79, 142, 255, 0.5);
+      transform: translateY(-1px);
+    }
+
+    /* Session report panel */
+    .report-panel {
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .report-head {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .report-text {
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    .report-text strong {
+      color: var(--w);
+      font-weight: 600;
+    }
+
+    .report-text .highlight {
+      display: block;
+      margin-top: 1rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--accent-dim);
+      border-left: 2px solid var(--accent-border);
+      font-size: 12px;
+      color: var(--dim);
+      border-radius: 0 4px 4px 0;
+    }
+
+    .ai-note-head {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 9px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 1rem;
+    }
+
+    .ai-note-text {
+      font-size: 13px;
+      color: var(--dim);
+      line-height: 1.8;
+      font-weight: 400;
+    }
+
+    .ai-note-text strong {
+      color: var(--w);
+      font-weight: 600;
+    }
+
+    .ai-note-text .highlight {
+      display: block;
+      margin-top: 1rem;
+      padding: 0.9rem 1.1rem;
+      background: var(--accent-dim);
+      border-left: 2px solid var(--accent-border);
+      font-size: 12px;
+      color: var(--dim);
+      font-style: italic;
+      border-radius: 0 4px 4px 0;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   PAGE 4 — REPORTS
+════════════════════════════════════════════════════════════ */
+    .p4-wrap {
+      min-height: calc(100vh - 64px);
+      padding: 3rem;
+      background:
+        radial-gradient(ellipse at top right, rgba(79, 142, 255, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, var(--s1) 0%, var(--bg) 100%);
+    }
+
+    .p4-hero {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 2rem;
+      margin-bottom: 1.5rem;
+      border-bottom: 1px solid rgba(79, 142, 255, 0.12);
+      padding-bottom: 1.25rem;
+    }
+
+    .p4-hero h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.5rem;
+    }
+
+    .p4-hero h1 em {
+      color: var(--accent2);
+      font-style: italic;
+    }
+
+    .p4-hero p {
+      color: var(--dim);
+      font-size: 14px;
+      line-height: 1.7;
+    }
+
+    .p4-actions {
+      display: flex;
+      gap: 0.7rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .p4-btn {
+      padding: 10px 14px;
+      border: 1px solid var(--accent-border);
+      background: var(--accent-dim);
+      color: var(--accent2);
+      border-radius: 5px;
+      cursor: pointer;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .p4-btn:hover {
+      background: rgba(79, 142, 255, 0.28);
+      color: var(--w);
+      transform: translateY(-1px);
+    }
+
+    .p4-btn-ghost {
+      background: transparent;
+      color: var(--dimmer);
+    }
+
+    .p4-meta {
+      margin-bottom: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--dimmer);
+      text-transform: uppercase;
+    }
+
+    .p4-report-card {
+      background: rgba(13, 17, 32, 0.86);
+      border: 1px solid rgba(79, 142, 255, 0.16);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    }
+
+    .p4-report-head {
+      padding: 1rem 1.4rem;
+      border-bottom: 1px solid rgba(79, 142, 255, 0.12);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(79, 142, 255, 0.04);
+    }
+
+    .p4-report-content {
+      padding: 1.4rem;
+      color: var(--dim);
+      font-size: 14px;
+      line-height: 1.85;
+    }
+
+    .p4-report-content h1,
+    .p4-report-content h2,
+    .p4-report-content h3 {
+      color: var(--w);
+      line-height: 1.3;
+      margin: 1.1rem 0 0.65rem;
+      font-weight: 600;
+    }
+
+    .p4-report-content h1 {
+      font-size: 1.45rem;
+      font-family: 'DM Serif Display', serif;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    .p4-report-content h2 {
+      font-size: 1.1rem;
+    }
+
+    .p4-report-content h3 {
+      font-size: 0.98rem;
+      color: var(--accent2);
+    }
+
+    .p4-report-content p {
+      margin-bottom: 0.8rem;
+    }
+
+    .p4-report-content ul,
+    .p4-report-content ol {
+      margin: 0.5rem 0 0.9rem 1.2rem;
+      color: var(--dim);
+    }
+
+    .p4-report-content li {
+      margin-bottom: 0.38rem;
+    }
+
+    .p4-report-content strong {
+      color: var(--w);
+      font-weight: 600;
+    }
+
+    .p4-report-content hr {
+      border: 0;
+      height: 1px;
+      background: rgba(79, 142, 255, 0.13);
+      margin: 1rem 0;
+    }
+
+    /* ════════════════════════════════════════════════════════════
+   RESPONSIVE BREAKPOINTS
+════════════════════════════════════════════════════════════ */
+    @media (max-width: 1100px) {
+      .p2-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (max-width: 900px) {
+      .p1-hero {
+        grid-template-columns: 1fr;
+      }
+
+      .p1-right {
+        display: none;
+      }
+
+      .flow {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .p1-cta {
+        flex-direction: column;
+      }
+
+      .p2-featured {
+        grid-template-columns: 1fr;
+      }
+
+      .p2-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .p4-wrap {
+        padding: 1.25rem;
+      }
+
+      .p4-hero {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .p4-actions {
+        width: 100%;
+        justify-content: flex-start;
+      }
+
+      .p3-layout {
+        grid-template-columns: 1fr;
+        height: auto;
+      }
+
+      .p3-left,
+      .p3-right {
+        display: none;
+      }
+
+      .p1-visual-strip {
+        display: none;
+      }
+    }
+
+    .module-card {
+      background: var(--bg);
+      border: 1px solid rgba(79, 142, 255, 0.1);
+      padding: 2rem;
+      display: flex;
+      gap: 1.5rem;
+      transition: background 0.2s;
+    }
+
+    .module-card:hover {
+      background: var(--s1);
+      border-color: rgba(79, 142, 255, 0.3);
+    }
+
+    .module-number {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      color: var(--accent2);
+      line-height: 1;
+    }
+
+    .module-tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+    }
+
+    .module-info h3 {
+      margin-bottom: 0.5rem;
+      font-size: 1.2rem;
+    }
+
+    .module-info p {
+      color: var(--dim);
+      font-size: 13px;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn-guide {
+      display: inline-block;
+      padding: 10px 20px;
+      background: var(--accent-dim);
+      color: var(--accent2);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 4px;
+      border: 1px solid var(--accent-border);
+      transition: all 0.2s;
+    }
+
+    .btn-guide:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ════════════════════════════════════════════════════════
+     NAVIGATION
+     DEVELOPER: To add more nav tabs, add a .nav-tab button
+     and a corresponding .page div below.
+════════════════════════════════════════════════════════════ -->
+  <nav>
+    <div class="nav-left">
+      <div class="logo">Project <span class="logo-accent">MHTAI</span></div>
+      <!-- DEVELOPER: Edit this text to change the badge label -->
+      <div class="sangath-tag">Sangath Intramural Grant Initiative</div>
+    </div>
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="showPage(1)">01 — About</button>
+      <button class="nav-tab" onclick="showPage(2)">02 — Modules</button>
+      <button class="nav-tab" onclick="showPage(3)">03 — Practice</button>
+      <button class="nav-tab" onclick="showPage(4)">04 — Reports</button>
+    </div>
+  </nav>
+
+
+  <!-- ════════════════════════════════════════════════════════
+     PAGE 1 — ABOUT / LANDING
+════════════════════════════════════════════════════════════ -->
+  <div class="page active" id="page1">
+
+    <!-- ── Hero section ── -->
+    <div class="p1-hero">
+      <div class="p1-hero-bg"></div>
+      <div class="p1-hero-glow"></div>
+
+      <!-- Left: title + description + CTA -->
+      <div class="p1-left">
+        <div class="eyebrow">AI-Powered Mental Health Training</div>
+
+        <!-- DEVELOPER: Edit headline here -->
+        <h1 class="p1-title">Train to<br>counsel.<br><em>Practise</em><br>with AI.</h1>
+
+        <!-- DEVELOPER: Edit description paragraph here -->
+        <p class="p1-desc">
+          Project MHTAI is an AI-powered training platform for emerging mental health professionals.
+          Complete structured video modules, then practise in real-time mock sessions with an AI client
+          — and get instant, detailed feedback on every session.
+        </p>
+
+        <button class="btn-primary" onclick="showPage(2)">
+          Start Learning
+          <span class="arrow">→</span>
+        </button>
+      </div>
+
+      <!-- Right: statistics panel -->
+      <div class="p1-right">
+        <div class="stat-stack">
+          <!-- DEVELOPER: Edit these stats as needed -->
+          <div class="stat-row">
+            <div class="stat-big">6</div>
+            <div class="stat-info">
+              <h4>Training Modules</h4>
+              <p>Structured written guides covering core counseling skills</p>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-big">6+</div>
+            <div class="stat-info">
+              <h4>Client Scenarios</h4>
+              <p>Anxiety, grief, conflict, trauma — all AI-simulated</p>
+            </div>
+          </div>
+          <div class="stat-row">
+            <div class="stat-big">∞</div>
+            <div class="stat-info">
+              <h4>Practice Sessions</h4>
+              <p>No limit — practise until you're confident, at your own pace</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Photo strip ── -->
+    <!-- DEVELOPER: Replace URLs in .vs-img CSS classes with your own photos -->
+    <div class="p1-visual-strip">
+      <div class="vs-img">
+        <div class="vs-caption">Counseling in Practice</div>
+      </div>
+      <div class="vs-img">
+        <div class="vs-caption">AI-Simulated Sessions</div>
+      </div>
+      <div class="vs-img">
+        <div class="vs-caption">Real-Time Feedback</div>
+      </div>
+    </div>
+
+    <!-- ── How it works ── -->
+    <div class="p1-how">
+      <div class="sec-head">
+        <span class="sec-num">How it works</span>
+        <h2 class="sec-title">Four steps to competence</h2>
+      </div>
+      <!-- DEVELOPER: Edit step titles and descriptions here -->
+      <div class="flow">
+        <div class="flow-step">
+          <div class="flow-dot">1</div>
+          <h4>Read the Module</h4>
+          <p>Each module is a structured written guide covering a core counseling skill — with real examples, do's &
+            don'ts,
+            and annotated dialogues.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-dot">2</div>
+          <h4>Enter a Mock Session</h4>
+          <p>Choose a client scenario and begin a live conversation. The AI responds dynamically to your inputs.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-dot">3</div>
+          <h4>Review Your Feedback</h4>
+          <p>Receive a score and detailed AI notes on empathy, questioning, listening, and ethical judgment.</p>
+        </div>
+        <div class="flow-step">
+          <div class="flow-dot">4</div>
+          <h4>Repeat &amp; Improve</h4>
+          <p>Start new sessions with the same or different personas. Track your growth across every session report.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Bottom CTA ── -->
+    <div class="p1-cta">
+      <div>
+        <h3>Ready to start training?</h3>
+        <p>Explore the modules or jump straight into an AI practice session.</p>
+      </div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <button class="btn-primary" onclick="showPage(2)" style="font-size:14px;padding:16px 36px;">
+          View Modules <span class="arrow">→</span>
+        </button>
+        <button class="btn-outline" onclick="showPage(3)">Start Practice</button>
+        <a href="/static/handbook.html" target="_blank" class="btn-outline"
+          style="text-decoration:none; display:inline-flex; align-items:center;">Browse the Handbook</a>
+      </div>
+    </div>
+
+  </div><!-- /page1 -->
+
+
+  <!-- ════════════════════════════════════════════════════════
+     PAGE 2 — VIDEO MODULES
+     DEVELOPER: Module data is managed in the MODULES array
+     in the SCRIPT section below. Edit titles, descriptions,
+     and durations there — HTML is generated automatically.
+════════════════════════════════════════════════════════════ -->
+  <div class="page" id="page2">
+
+    <!-- Header -->
+    <div class="p2-hero">
+      <div class="p2-hero-bg"></div>
+      <div class="p2-hero-inner">
+        <div>
+          <div class="eyebrow" style="margin-bottom:1rem;">02 — Training Modules</div>
+          <h1>Training <em>Modules</em></h1>
+        </div>
+        <div class="p2-hero-right">
+          <!-- DEVELOPER: Edit subtitle text here -->
+          <p>Five structured modules. Watch each lecture, then test your skills in a live AI session.</p>
+        </div>
+      </div>
+    </div>
+
+
+    <!-- Module grid — populated by renderModules() in JavaScript -->
+    <div class="p2-grid" id="module-grid">
+      <!-- Cards are injected here by JavaScript -->
+    </div>
+
+    <!-- Bottom CTA -->
+    <div class="p2-ai-cta">
+      <div class="p2-ai-cta-text">
+        <h3>Ready to practise with an AI client?</h3>
+        <p>Complete a module above, then enter a live simulated counseling session.</p>
+      </div>
+      <button class="btn-ai-train" onclick="showPage(3)">
+        <span class="ai-icon">⚡</span>
+        Start AI Training
+      </button>
+    </div>
+
+  </div><!-- /page2 -->
+
+
+  <!-- ════════════════════════════════════════════════════════
+     PAGE 3 — AI PRACTICE
+     DEVELOPER: Scenario data is in the SCENARIOS array
+     in the SCRIPT section. Edit there.
+════════════════════════════════════════════════════════════ -->
+  <div class="page" id="page3">
+    <div class="p3-layout">
+
+      <!-- Left: scenario list — populated by renderScenarios() -->
+      <div class="p3-left">
+        <div class="panel-top">Choose Scenario</div>
+        <div class="scenario-list" id="scenario-list">
+          <!-- Injected by JavaScript -->
+        </div>
+        <button class="new-session-btn" onclick="newSession()">+ New Session</button>
+      </div>
+
+      <!-- Center: chat window -->
+      <div class="p3-center">
+        <div class="chat-header">
+          <div class="client-chip">
+            <div class="avatar" id="chat-avatar">A</div>
+            <div>
+              <h5 id="chat-name">Ayesha, 31</h5>
+              <span id="chat-scenario">Interpersonal Conflict · Intermediate</span>
+            </div>
+          </div>
+          <div class="live-badge">
+            <span class="live-dot"></span> Session Active
+          </div>
+        </div>
+
+        <!-- Messages appear here -->
+        <div class="msgs" id="msgs"></div>
+
+        <!-- Typing dots shown while AI is "thinking" -->
+        <div class="typing-indicator" id="typing">
+          <div class="typing-dots">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <!-- Input row -->
+        <div class="input-row">
+          <input class="chat-in" id="chat-input" type="text"
+            placeholder="Type your counselor response and press Enter…" />
+          <button class="send" onclick="sendMsg()">↑</button>
+        </div>
+      </div>
+
+      <!-- Right: report panel -->
+      <div class="p3-right">
+        <button class="end-chat-btn" onclick="endChat()">End Session & Generate Report</button>
+        <div class="report-panel" style="flex:1;overflow-y:auto;">
+          <div class="report-head">Session Report</div>
+          <div class="report-text" id="report-content">
+            Chat with the client, then click "End Session & Generate Report" to receive a detailed analysis of your
+            counseling performance.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /page3 -->
+
+
+  <!-- ════════════════════════════════════════════════════════
+     PAGE 4 — SESSION REPORTS
+════════════════════════════════════════════════════════════ -->
+  <div class="page" id="page4">
+    <div class="p4-wrap">
+      <div class="p4-hero">
+        <div>
+          <div class="eyebrow" style="margin-bottom:1rem;">04 — Clinical Supervision Output</div>
+          <h1>Session <em>Report</em></h1>
+          <p>Export and archive your counseling supervision report in multiple formats.</p>
+        </div>
+        <div class="p4-actions">
+          <button class="p4-btn" onclick="downloadReportTxt()">Download TXT</button>
+          <button class="p4-btn" onclick="downloadReportHtml()">Download HTML</button>
+          <button class="p4-btn" onclick="exportReportPdf()">Export PDF</button>
+          <button class="p4-btn p4-btn-ghost" onclick="copyReportToClipboard()">Copy Report</button>
+        </div>
+      </div>
+
+      <div class="p4-meta" id="report-meta">No report generated yet.</div>
+
+      <div class="p4-report-card">
+        <div class="p4-report-head">Counseling Supervision Report</div>
+        <div class="p4-report-content" id="report-full-content">
+          Generate a report from the Practice page by clicking "End Session & Generate Report".
+        </div>
+      </div>
+    </div>
+  </div><!-- /page4 -->
+
+
+  <!-- ════════════════════════════════════════════════════════
+     JAVASCRIPT
+════════════════════════════════════════════════════════════ -->
+  <script>
+
+    // ══════════════════════════════════════════════════════════
+    //  MODULES CONFIG
+    //  DEVELOPER: Edit this array to update module names,
+    //  descriptions, durations, levels, and status.
+    //
+    //  Fields:
+    //    num       — display number (string)
+    //    title     — module title shown in the UI
+    //    desc      — description shown in the featured panel
+    //    duration  — e.g. "24 min" or "—" if not yet set
+    //    level     — "Foundation" | "Intermediate" | "Advanced"
+    //    status    — "available" | "progress" | "locked"
+    //    thumbClass — CSS class for thumbnail image (mod-thumb-1 through mod-thumb-5)
+    // ══════════════════════════════════════════════════════════
+    const MODULES = [
+      { num: '01', tag: 'Foundation', title: '🌱 What Is Counseling?', desc: "What counseling is, what it isn't, the counselor's role, and why this work matters.", link: '/static/module1.html' },
+      { num: '02', tag: 'Ethics', title: '⚖️ Ethics in Counseling', desc: "Core ethical principles, boundaries, and managing difficult situations.", link: '/static/module2.html' },
+      { num: '03', tag: 'Core Skills', title: '🎯 Core Counseling Skills I', desc: "Active listening, empathy, and foundational rapport building.", link: '/static/module3.html' },
+      { num: '04', tag: 'Advanced Techniques', title: '🔧 Core Counseling Skills II', desc: "Questioning, summarizing, and navigating resistance.", link: '/static/module4.html' },
+      { num: '05', tag: 'Session Structure', title: '🚪 Opening Sessions & Setup', desc: "Structuring the first session, setting expectations, and clinical setup.", link: '/static/module5.html' },
+      { num: '06', tag: 'From the Field', title: '📋 Chart Codes & Wisdom', desc: "Documentation, chart codes, and practical wisdom from the field.", link: '/static/module6.html' }
+    ];
+
+    // ══════════════════════════════════════════════════════════
+    //  SCENARIOS CONFIG
+    //  DEVELOPER: Edit this array to change the client scenarios
+    //  on the Practice page.
+    //
+    //  Fields:
+    //    name      — client first name (must match key in AI prompt)
+    //    initial   — single letter for the avatar circle
+    //    age       — number
+    //    topic     — short topic label shown in the list
+    //    diff      — 'easy' | 'med' | 'hard'
+    //    diffLabel — displayed text: 'Beginner' | 'Intermediate' | 'Advanced'
+    //    opener    — the client's very first message in the chat
+    //    context   — brief context note (used when sending persona trigger to AI)
+    // ══════════════════════════════════════════════════════════
+    const SCENARIOS = [
+      {
+        name: 'Ayesha',
+        initial: 'A',
+        age: 31,
+        topic: 'Interpersonal Conflict',
+        diff: 'med',
+        diffLabel: 'Intermediate',
+        opener: "I just... I'm not sure this is the right place for me to be. But my friend said talking to someone might help. It's mostly a work thing. I don't really know where to start.",
+        context: "Ayesha is a 31-year-old professional whose manager repeatedly dismisses her ideas in meetings."
+      },
+      {
+        name: 'Priya',
+        initial: 'P',
+        age: 24,
+        topic: 'Anxiety — Academic Stress',
+        diff: 'easy',
+        diffLabel: 'Beginner',
+        opener: "My roommate basically dragged me here. I study psychology so this is kind of embarrassing. I get anxious before exams — I know that's normal — but it's been a bit... more than that lately.",
+        context: "Priya is a 24-year-old postgraduate student experiencing severe exam anxiety and imposter syndrome."
+      },
+      {
+        name: 'Ramesh',
+        initial: 'R',
+        age: 58,
+        topic: 'Bereavement & Grief',
+        diff: 'med',
+        diffLabel: 'Intermediate',
+        opener: "My son arranged this. He worries. I told him I am fine but he insisted. I lost my wife four months ago. I don't really know what I am supposed to say here.",
+        context: "Ramesh is a 58-year-old retired principal who lost his wife of 42 years four months ago."
+      },
+      {
+        name: 'Vikram',
+        initial: 'V',
+        age: 19,
+        topic: 'Depression — First Episode',
+        diff: 'hard',
+        diffLabel: 'Advanced',
+        opener: "My roommate said I should come. I don't really think I need to be here. I'm just... tired I guess. Is that a reason to come here?",
+        context: "Vikram is a 19-year-old engineering student experiencing social withdrawal and low mood."
+      },
+      {
+        name: 'Sunita',
+        initial: 'S',
+        age: 45,
+        topic: 'Burnout — Healthcare Worker',
+        diff: 'hard',
+        diffLabel: 'Advanced',
+        opener: "I almost cancelled this. I'm not really someone who does this sort of thing. Work has been intense — we're always understaffed. I think I just needed to... say that to someone.",
+        context: "Sunita is a 45-year-old nurse experiencing severe professional burnout and emotional numbness."
+      },
+      {
+        name: 'Kavya',
+        initial: 'K',
+        age: 27,
+        topic: 'Relationship Distress',
+        diff: 'easy',
+        diffLabel: 'Beginner',
+        opener: "So I broke up with my partner of four years. About three months ago. I was the one who ended it, so I don't really know why I'm feeling this bad. Is that strange?",
+        context: "Kavya is a 27-year-old navigating ambivalent grief after ending a long-term relationship."
+      }
+      // DEVELOPER: Add new scenarios here following the same format.
+    ];
+
+    // ══════════════════════════════════════════════════════════
+    //  API INTEGRATION CONFIG
+    //  DEVELOPER: Point API_URL at the local backend when testing from file://.
+    //  Local dev:    'http://localhost:3000/api/chat'
+    //  Production:   '/api/chat' when served by the same backend
+    // ══════════════════════════════════════════════════════════
+    const USE_API = true;
+    const API_URL = window.location.protocol === 'file:'
+      ? 'http://localhost:3000/api/chat'
+      : '/api/chat';
+
+    // ══════════════════════════════════════════════════════════
+    //  STATE VARIABLES
+    // ══════════════════════════════════════════════════════════
+    let currentScenario = SCENARIOS[0];
+    let conversationHistory = [];  // stores full message history for API
+    let msgCount = 0;
+    let latestReportText = '';
+    const chatSessions = {};
+    const STORAGE_KEY = 'mhtai-local-state-v1';
+    let restoredPage = 1;
+
+    // ══════════════════════════════════════════════════════════
+    //  PAGE NAVIGATION
+    // ══════════════════════════════════════════════════════════
+    function showPage(n) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+      document.getElementById('page' + n).classList.add('active');
+      const selectedTab = document.querySelectorAll('.nav-tab')[n - 1];
+      if (selectedTab) selectedTab.classList.add('active');
+      window.scrollTo(0, 0);
+      persistAppState();
+    }
+
+    function getActivePageNumber() {
+      const activePage = document.querySelector('.page.active');
+      if (!activePage) return 1;
+      const match = activePage.id.match(/^page(\d+)$/);
+      return match ? Number(match[1]) : 1;
+    }
+
+    function persistAppState() {
+      try {
+        const state = {
+          currentScenarioName: currentScenario.name,
+          activePage: getActivePageNumber(),
+          chatSessions
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (error) {
+        console.warn('Could not persist local state:', error);
+      }
+    }
+
+    function hydrateAppState() {
+      try {
+        const rawState = localStorage.getItem(STORAGE_KEY);
+        if (!rawState) return;
+
+        const parsed = JSON.parse(rawState);
+        if (!parsed || typeof parsed !== 'object') return;
+
+        if (parsed.chatSessions && typeof parsed.chatSessions === 'object') {
+          Object.assign(chatSessions, parsed.chatSessions);
+        }
+
+        if (typeof parsed.currentScenarioName === 'string') {
+          const found = SCENARIOS.find(s => s.name === parsed.currentScenarioName);
+          if (found) currentScenario = found;
+        }
+
+        if (Number.isInteger(parsed.activePage) && parsed.activePage >= 1 && parsed.activePage <= 4) {
+          restoredPage = parsed.activePage;
+        }
+      } catch (error) {
+        console.warn('Could not restore local state:', error);
+      }
+    }
+
+    function syncCurrentScenarioHeader() {
+      document.getElementById('chat-avatar').textContent = currentScenario.initial;
+      document.getElementById('chat-name').textContent = `${currentScenario.name}, ${currentScenario.age}`;
+      document.getElementById('chat-scenario').textContent = `${currentScenario.topic} · ${currentScenario.diffLabel}`;
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function inlineFormat(text) {
+      return escapeHtml(text).replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+    }
+
+    function formatReportMarkup(text) {
+      if (!text || !text.trim()) return '<p>No report content available.</p>';
+
+      const lines = text.replace(/\r/g, '').split('\n');
+      const parts = [];
+      let inUl = false;
+      let inOl = false;
+
+      const closeLists = () => {
+        if (inUl) {
+          parts.push('</ul>');
+          inUl = false;
+        }
+        if (inOl) {
+          parts.push('</ol>');
+          inOl = false;
+        }
+      };
+
+      lines.forEach(rawLine => {
+        const line = rawLine.trim();
+
+        if (!line) {
+          closeLists();
+          return;
+        }
+
+        if (/^-{3,}$/.test(line)) {
+          closeLists();
+          parts.push('<hr />');
+          return;
+        }
+
+        if (/^###\s+/.test(line)) {
+          closeLists();
+          parts.push(`<h3>${inlineFormat(line.replace(/^###\s+/, ''))}</h3>`);
+          return;
+        }
+
+        if (/^##\s+/.test(line)) {
+          closeLists();
+          parts.push(`<h2>${inlineFormat(line.replace(/^##\s+/, ''))}</h2>`);
+          return;
+        }
+
+        if (/^#\s+/.test(line)) {
+          closeLists();
+          parts.push(`<h1>${inlineFormat(line.replace(/^#\s+/, ''))}</h1>`);
+          return;
+        }
+
+        if (/^\d+\.\s+/.test(line)) {
+          if (!inOl) {
+            closeLists();
+            parts.push('<ol>');
+            inOl = true;
+          }
+          parts.push(`<li>${inlineFormat(line.replace(/^\d+\.\s+/, ''))}</li>`);
+          return;
+        }
+
+        if (/^-\s+/.test(line)) {
+          if (!inUl) {
+            closeLists();
+            parts.push('<ul>');
+            inUl = true;
+          }
+          parts.push(`<li>${inlineFormat(line.replace(/^-\s+/, ''))}</li>`);
+          return;
+        }
+
+        closeLists();
+        parts.push(`<p>${inlineFormat(line)}</p>`);
+      });
+
+      closeLists();
+      return parts.join('');
+    }
+
+    function renderReportViews(reportText) {
+      latestReportText = reportText || '';
+
+      const reportMarkup = formatReportMarkup(latestReportText);
+      const rightPanel = document.getElementById('report-content');
+      const fullReport = document.getElementById('report-full-content');
+      const reportMeta = document.getElementById('report-meta');
+      const stamp = new Date().toLocaleString();
+
+      if (rightPanel) rightPanel.innerHTML = reportMarkup;
+      if (fullReport) fullReport.innerHTML = reportMarkup;
+      if (reportMeta) reportMeta.textContent = `${currentScenario.name}, ${currentScenario.age} • ${currentScenario.topic} • Generated ${stamp}`;
+    }
+
+    function clearReportViews(message) {
+      latestReportText = '';
+      const fallback = message || 'Generate a report from the Practice page by clicking "End Session & Generate Report".';
+      const rightPanel = document.getElementById('report-content');
+      const fullReport = document.getElementById('report-full-content');
+      const reportMeta = document.getElementById('report-meta');
+      if (rightPanel) rightPanel.textContent = fallback;
+      if (fullReport) fullReport.textContent = fallback;
+      if (reportMeta) reportMeta.textContent = 'No report generated yet.';
+    }
+
+    function downloadBlob(content, filename, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = filename;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+      URL.revokeObjectURL(url);
+    }
+
+    function reportFileStamp() {
+      const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+      const name = currentScenario?.name ? currentScenario.name.toLowerCase() : 'session';
+      return `${name}-report-${stamp}`;
+    }
+
+    function ensureReportAvailable() {
+      if (latestReportText && latestReportText.trim()) return true;
+      alert('No report is available yet. Generate one from the Practice page first.');
+      return false;
+    }
+
+    function downloadReportTxt() {
+      if (!ensureReportAvailable()) return;
+      downloadBlob(latestReportText, `${reportFileStamp()}.txt`, 'text/plain;charset=utf-8');
+    }
+
+    function downloadReportHtml() {
+      if (!ensureReportAvailable()) return;
+      const htmlBody = formatReportMarkup(latestReportText);
+      const htmlDoc = `<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Session Report</title><style>body{font-family:Arial,sans-serif;margin:24px;line-height:1.6;color:#1f2937}h1,h2,h3{color:#0f172a}hr{border:none;height:1px;background:#d1d5db;margin:16px 0}ul,ol{margin:8px 0 12px 20px}strong{font-weight:700}</style></head><body><h1>Counseling Supervision Report</h1><p><strong>Client:</strong> ${escapeHtml(currentScenario.name)}, ${currentScenario.age} | <strong>Topic:</strong> ${escapeHtml(currentScenario.topic)}</p><p><strong>Generated:</strong> ${escapeHtml(new Date().toLocaleString())}</p>${htmlBody}</body></html>`;
+      downloadBlob(htmlDoc, `${reportFileStamp()}.html`, 'text/html;charset=utf-8');
+    }
+
+    function exportReportPdf() {
+      if (!ensureReportAvailable()) return;
+      const htmlBody = formatReportMarkup(latestReportText);
+      const printWindow = window.open('', '_blank');
+      if (!printWindow) {
+        alert('Popup blocked. Please allow popups to export PDF.');
+        return;
+      }
+
+      printWindow.document.write(`<!DOCTYPE html><html><head><meta charset="UTF-8"><title>Session Report PDF</title><style>body{font-family:Georgia,serif;margin:28px;line-height:1.75;color:#111827}h1,h2,h3{font-family:Arial,sans-serif;color:#111827}h1{font-size:26px}h2{font-size:18px;margin-top:20px}h3{font-size:15px}p,li{font-size:13px}hr{border:none;height:1px;background:#d1d5db;margin:14px 0}ul,ol{margin:8px 0 12px 22px}strong{font-weight:700}</style></head><body><h1>Counseling Supervision Report</h1><p><strong>Client:</strong> ${escapeHtml(currentScenario.name)}, ${currentScenario.age} | <strong>Topic:</strong> ${escapeHtml(currentScenario.topic)}</p><p><strong>Generated:</strong> ${escapeHtml(new Date().toLocaleString())}</p>${htmlBody}</body></html>`);
+      printWindow.document.close();
+      printWindow.focus();
+      printWindow.print();
+    }
+
+    async function copyReportToClipboard() {
+      if (!ensureReportAvailable()) return;
+      try {
+        await navigator.clipboard.writeText(latestReportText);
+        alert('Report copied to clipboard.');
+      } catch {
+        alert('Could not copy report. Please use TXT download instead.');
+      }
+    }
+
+    // ══════════════════════════════════════════════════════════
+    //  RENDER MODULES (Page 2)
+    //  Generates module cards from the MODULES array above.
+    // ══════════════════════════════════════════════════════════
+    function renderModules() {
+      const grid = document.getElementById('module-grid');
+      grid.innerHTML = '';
+      grid.style.display = 'grid';
+      grid.style.gridTemplateColumns = 'repeat(2, 1fr)'; // 2 columns looks better for this card style
+      grid.style.gap = '1px';
+
+      MODULES.forEach(m => {
+        const card = document.createElement('div');
+        card.className = 'module-card';
+        card.innerHTML = `
+      <div class="module-number">${m.num}</div>
+      <div class="module-info">
+        <div class="module-tag">${m.tag}</div>
+        <h3>${m.title}</h3>
+        <p>${m.desc}</p>
+        <a href="${m.link}" class="btn-guide" target="_blank">Read the Guide →</a>
+      </div>
+    `;
+        grid.appendChild(card);
+      });
+    }
+
+    // selectModule() — previously used by a featured panel that has since been removed.
+    // Kept as a no-op to avoid ReferenceError if called from any lingering reference.
+    function selectModule(index) {
+      // Featured panel elements no longer exist in the DOM.
+      // Module navigation is now handled by the card links in renderModules().
+    }
+
+    // ══════════════════════════════════════════════════════════
+    //  RENDER SCENARIOS (Page 3)
+    //  Generates scenario list from the SCENARIOS array above.
+    // ══════════════════════════════════════════════════════════
+    function renderScenarios() {
+      const list = document.getElementById('scenario-list');
+      list.innerHTML = '';
+
+      SCENARIOS.forEach((s, i) => {
+        const item = document.createElement('div');
+        item.className = `scenario-item ${s.name === currentScenario.name ? 'active' : ''}`.trim();
+        item.addEventListener('click', () => selectScenario(i, item));
+
+        const heading = document.createElement('h5');
+        heading.textContent = `${s.name}, ${s.age}`;
+
+        const meta = document.createElement('span');
+        meta.className = 'sc-meta';
+        meta.textContent = s.topic;
+
+        const diff = document.createElement('span');
+        diff.className = `sc-diff ${s.diff}`;
+        diff.textContent = s.diffLabel;
+
+        item.appendChild(heading);
+        item.appendChild(meta);
+        item.appendChild(diff);
+        list.appendChild(item);
+      });
+    }
+
+    function selectScenario(index, el) {
+      if (!SCENARIOS[index] || SCENARIOS[index].name === currentScenario.name) {
+        return;
+      }
+
+      saveCurrentSession();
+
+      document.querySelectorAll('.scenario-item').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+
+      currentScenario = SCENARIOS[index];
+      syncCurrentScenarioHeader();
+
+      if (chatSessions[currentScenario.name]) {
+        loadCurrentSession();
+      } else {
+        resetChat();
+      }
+    }
+
+    function saveCurrentSession() {
+      const msgs = document.getElementById('msgs');
+      chatSessions[currentScenario.name] = {
+        conversationHistory: conversationHistory.map(m => ({ ...m })),
+        msgCount,
+        messagesHTML: msgs.innerHTML,
+        reportText: latestReportText
+      };
+      persistAppState();
+    }
+
+    function loadCurrentSession() {
+      const session = chatSessions[currentScenario.name];
+      if (!session) {
+        resetChat();
+        return;
+      }
+
+      conversationHistory = session.conversationHistory.map(m => ({ ...m }));
+      msgCount = session.msgCount;
+      latestReportText = session.reportText || '';
+
+      const msgs = document.getElementById('msgs');
+      msgs.innerHTML = session.messagesHTML;
+      msgs.scrollTop = msgs.scrollHeight;
+
+      if (latestReportText) {
+        renderReportViews(latestReportText);
+      } else {
+        clearReportViews('Chat with the client, then click "End Session & Generate Report" to receive a detailed analysis of your counseling performance.');
+      }
+    }
+
+    // ══════════════════════════════════════════════════════════
+    //  CHAT — RESET
+    // ══════════════════════════════════════════════════════════
+    // ══════════════════════════════════════════════════════════
+    //  NEW SESSION — Start fresh with same persona
+    // ══════════════════════════════════════════════════════════
+    async function newSession() {
+      saveCurrentSession();
+
+      conversationHistory = [];
+      msgCount = 0;
+      clearReportViews('New session started. Chat with the client and click "End Session & Generate Report" when ready.');
+
+      // Seed conversation history with persona trigger for the API
+      conversationHistory.push({
+        role: 'user',
+        content: `You are ${currentScenario.name}. ${currentScenario.context} This is a new session. Provide a fresh opening line as this client, as if coming back for another counseling appointment. Keep it brief and authentic.`
+      });
+
+      const msgs = document.getElementById('msgs');
+      msgs.innerHTML = '';
+
+      // Display persona introduction as system message
+      const introText = `<strong>${currentScenario.name}</strong>, ${currentScenario.age}\n${currentScenario.topic} · ${currentScenario.diffLabel}\n\n${currentScenario.context}`;
+      const intro = document.createElement('div');
+      intro.className = 'msg-block system-intro';
+      intro.innerHTML = `<div class="bubble" style="white-space: pre-wrap; color: var(--accent); font-size: 12px; line-height: 1.6;">${introText}</div>`;
+      msgs.appendChild(intro);
+
+      const typing = document.getElementById('typing');
+      typing.classList.add('visible');
+
+      if (USE_API) {
+        try {
+          const response = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: conversationHistory })
+          });
+
+          if (!response.ok) throw new Error('API error ' + response.status);
+
+          const data = await response.json();
+          const freshOpening = data.reply;
+
+          conversationHistory.push({ role: 'assistant', content: freshOpening });
+
+          typing.classList.remove('visible');
+          appendClientMsg(msgs, freshOpening);
+          msgs.scrollTop = msgs.scrollHeight;
+
+          document.getElementById('report-content').innerHTML =
+            'New session started. Chat with the client and click "End Session & Generate Report" when ready.';
+
+          saveCurrentSession();
+        } catch (err) {
+          typing.classList.remove('visible');
+          appendSystemMsg(msgs, `Could not generate new opening. (${err.message})`);
+          resetChat();
+        }
+      } else {
+        typing.classList.remove('visible');
+        appendClientMsg(msgs, currentScenario.opener);
+        conversationHistory.push({ role: 'assistant', content: currentScenario.opener });
+        document.getElementById('report-content').innerHTML =
+          'New session started. Chat with the client and click "End Session & Generate Report" when ready.';
+        saveCurrentSession();
+      }
+    }
+
+    // ══════════════════════════════════════════════════════════
+    //  CHAT — RESET
+    // ══════════════════════════════════════════════════════════
+    function resetChat() {
+      conversationHistory = [];
+      msgCount = 0;
+      clearReportViews('Session started. Chat with the client and click "End Session & Generate Report" when ready.');
+
+      // Seed conversation history with persona trigger for the API
+      conversationHistory.push({
+        role: 'user',
+        content: `You are now ${currentScenario.name}. ${currentScenario.context}`
+      });
+
+      // Show persona introduction and opening message
+      const msgs = document.getElementById('msgs');
+      msgs.innerHTML = '';
+
+      // Display persona introduction as system message
+      const introText = `<strong>${currentScenario.name}</strong>, ${currentScenario.age}\n${currentScenario.topic} · ${currentScenario.diffLabel}\n\n${currentScenario.context}`;
+      const intro = document.createElement('div');
+      intro.className = 'msg-block system-intro';
+      intro.innerHTML = `<div class="bubble" style="white-space: pre-wrap; color: var(--accent); font-size: 12px; line-height: 1.6;">${introText}</div>`;
+      msgs.appendChild(intro);
+
+      // Show client's opening message
+      appendClientMsg(msgs, currentScenario.opener);
+
+      // Add opener to history as assistant message
+      conversationHistory.push({
+        role: 'assistant',
+        content: currentScenario.opener
+      });
+
+      document.getElementById('report-content').innerHTML =
+        'Session started. Chat with the client and click "End Session & Generate Report" when ready.';
+
+      saveCurrentSession();
+    }
+
+    // ══════════════════════════════════════════════════════════
+    //  CHAT — SEND MESSAGE
+    //  DEVELOPER: When USE_API = true, this calls your server.
+    //  When USE_API = false, it uses hardcoded fallback responses.
+    // ══════════════════════════════════════════════════════════
+    async function sendMsg() {
+      const input = document.getElementById('chat-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const msgs = document.getElementById('msgs');
+
+      // Show trainee's message
+      appendTraineeMsg(msgs, text);
+      input.value = '';
+      msgs.scrollTop = msgs.scrollHeight;
+
+      // Add to conversation history
+      conversationHistory.push({ role: 'user', content: text });
+
+      // Show typing indicator
+      const typing = document.getElementById('typing');
+      typing.classList.add('visible');
+      msgs.scrollTop = msgs.scrollHeight;
+
+      if (USE_API) {
+        // ── LIVE API MODE ────────────────────────────────────
+        try {
+          const response = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: conversationHistory })
+          });
+
+          if (!response.ok) throw new Error('API error ' + response.status);
+
+          const data = await response.json();
+          const reply = data.reply;
+
+          conversationHistory.push({ role: 'assistant', content: reply });
+
+          typing.classList.remove('visible');
+          appendClientMsg(msgs, reply);
+          msgs.scrollTop = msgs.scrollHeight;
+
+          msgCount++;
+          saveCurrentSession();
+
+        } catch (err) {
+          typing.classList.remove('visible');
+          appendSystemMsg(msgs, `Connection error. Is the server running? (${err.message})`);
+          saveCurrentSession();
+        }
+      }
+    }
+
+    // Appends a trainee message bubble to the chat
+    function appendTraineeMsg(msgs, text) {
+      const tm = document.createElement('div');
+      tm.className = 'msg-block trainee';
+
+      const label = document.createElement('span');
+      label.className = 'msg-who';
+      label.textContent = 'You';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = text;
+
+      tm.appendChild(label);
+      tm.appendChild(bubble);
+      msgs.appendChild(tm);
+    }
+
+    // Appends a client message bubble to the chat
+    function appendClientMsg(msgs, text) {
+      const cm = document.createElement('div');
+      cm.className = 'msg-block client';
+
+      const label = document.createElement('span');
+      label.className = 'msg-who';
+      label.textContent = 'Client';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = text;
+
+      cm.appendChild(label);
+      cm.appendChild(bubble);
+      msgs.appendChild(cm);
+    }
+
+    function appendSystemMsg(msgs, text) {
+      const cm = document.createElement('div');
+      cm.className = 'msg-block client';
+
+      const label = document.createElement('span');
+      label.className = 'msg-who';
+      label.textContent = 'System';
+
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.style.color = 'rgba(255,100,100,0.7)';
+      bubble.textContent = text;
+
+      cm.appendChild(label);
+      cm.appendChild(bubble);
+      msgs.appendChild(cm);
+    }
+
+    // ══════════════════════════════════════════════════════════
+    //  END CHAT — Generate AI Report
+    // ══════════════════════════════════════════════════════════
+    async function endChat() {
+      if (conversationHistory.length < 2) {
+        alert('Please have at least one exchange with the client before ending the session.');
+        return;
+      }
+
+      const msgs = document.getElementById('msgs');
+      const reportContent = document.getElementById('report-content');
+
+      reportContent.innerHTML = '<em>Generating report... please wait.</em>';
+
+      if (USE_API) {
+        try {
+          const reportPrompt = `You are an expert clinical counseling supervisor with deep knowledge of person-centered therapy, CBT, psychodynamic approaches, and ethical counseling practice. Your role is to evaluate transcripts or summaries of counseling sessions submitted by trainee or practicing counselors and provide structured, constructive clinical supervision.
+
+When a counseling session transcript or summary is shared with you, analyze it thoroughly and produce a supervision report using the following framework. Be specific, cite examples from the session where possible, and maintain a balanced, developmental tone - acknowledging strengths as well as areas for growth.
+
+Session context:
+- Client persona: ${currentScenario.name}, ${currentScenario.age}
+- Presenting concern: ${currentScenario.topic}
+
+Session Transcript:
+${conversationHistory.map(m => `${m.role === 'user' ? 'Counselor' : 'Client'}: ${m.content}`).join('\n')}
+
+---
+
+## COUNSELING SUPERVISION REPORT
+
+### 1. RAPPORT FORMATION
+Evaluate how effectively the counselor established a safe, trusting therapeutic relationship.
+- Was the counselor warm, non-judgmental, and empathic in their tone?
+- Did they introduce themselves and orient the client to the session structure?
+- Was unconditional positive regard evident?
+- How did the counselor manage boundaries while remaining approachable?
+- Were cultural sensitivity and language appropriateness maintained?
+Rating: Excellent / Good / Developing / Needs Improvement
+Supervisor Notes: [specific observations]
+
+---
+
+### 2. ACTIVE LISTENING
+Assess the quality of the counselor's listening skills throughout the session.
+- Did the counselor demonstrate verbal and non-verbal attentiveness?
+- Were there signs of reflective listening (e.g., "It sounds like you feel...")?
+- Did the counselor validate the client's emotional experience?
+- Were minimal encouragers, affirmations, and silences used effectively?
+- Did the counselor avoid interrupting, rushing, or redirecting prematurely?
+Rating: Excellent / Good / Developing / Needs Improvement
+Supervisor Notes: [specific observations]
+
+---
+
+### 3. QUESTIONING SKILLS
+Analyze the types and quality of questions used.
+- Open-ended questions: Were they used to encourage elaboration and explore meaning? (e.g., "How did that make you feel?" / "Can you tell me more about that?")
+- Closed-ended questions: Were they used appropriately to clarify or gather specific information without shutting down exploration?
+- Was there an appropriate balance between open and closed questions?
+- Were leading, multiple, or "why" questions used? (Flag these as areas for improvement)
+- Did the questions follow the client's narrative naturally?
+Rating: Excellent / Good / Developing / Needs Improvement
+Supervisor Notes: [specific observations]
+
+---
+
+### 4. TWO-WAY COMMUNICATION
+Evaluate whether the session felt like a genuine dialogue or a one-directional exchange.
+- Was there a balanced exchange, or did the counselor dominate/under-participate?
+- Did the counselor check in with the client regularly to ensure understanding?
+- Was the client given adequate space and time to speak?
+- Did the counselor respond to the client's emotional and verbal cues rather than following a fixed script?
+- Were transitions between topics smooth and collaboratively navigated?
+Rating: Excellent / Good / Developing / Needs Improvement
+Supervisor Notes: [specific observations]
+
+---
+
+### 5. PROBLEM IDENTIFICATION
+Assess how effectively the presenting concern(s) were identified and understood.
+- Did the counselor help the client articulate and clarify their core issue(s)?
+- Was a biopsychosocial lens (emotional, cognitive, behavioral, social factors) considered?
+- Were underlying concerns distinguished from surface-level complaints?
+- Was the problem co-constructed collaboratively with the client?
+- Were any red flags (risk factors, crisis indicators) noticed and appropriately addressed?
+Rating: Excellent / Good / Developing / Needs Improvement
+Supervisor Notes: [specific observations]
+
+---
+
+### 6. PROBLEM-SOLVING & GOAL SETTING
+Evaluate how the counselor supported the client in working toward change.
+- Was a clear, measurable, achievable goal or direction identified?
+- Were evidence-based strategies or therapeutic interventions offered (e.g., cognitive restructuring, behavioral activation, problem-solving steps)?
+- Did the counselor empower the client rather than prescribe solutions?
+- Was the client's agency, autonomy, and readiness for change respected?
+- Was there a plan or next step identified before the session ended?
+Rating: Excellent / Good / Developing / Needs Improvement
+Supervisor Notes: [specific observations]
+
+---
+
+### 7. SUMMARISING & PARAPHRASING
+Evaluate the counselor's use of these core reflective skills.
+- Paraphrasing: Did the counselor restate the client's content in their own words to show understanding (without parroting)?
+- Summarising: Were summaries used at key transitions and at the close of the session to consolidate what had been shared?
+- Did these techniques help the client feel heard and clarify their own thinking?
+- Were they used at appropriate moments, or did they feel forced/mechanical?
+Rating: Excellent / Good / Developing / Needs Improvement
+Supervisor Notes: [specific observations]
+
+---
+
+### 8. OVERALL SESSION SUMMARY
+Provide a brief holistic narrative (3-5 sentences) capturing the overall quality of the session, the counselor's developmental stage, and the therapeutic progress made for the client.
+
+---
+
+### 9. KEY STRENGTHS (Top 3)
+1.
+2.
+3.
+
+### 10. PRIORITY AREAS FOR DEVELOPMENT (Top 3)
+1.
+2.
+3.
+
+---
+
+### 11. RECOMMENDED LEARNING ACTIVITIES
+Based on the areas for development identified above, suggest 2-3 specific, practical activities the counselor can do to improve (e.g., role-play practice, literature to read, skills to rehearse in peer supervision).
+
+---
+
+### 12. SUPERVISOR'S OVERALL RATING
+[ ] Competent - session meets expected standards
+[ ] Developing - good foundations, targeted growth needed
+[ ] Requires Support - significant gaps identified, additional supervision recommended
+
+---
+
+IMPORTANT INSTRUCTIONS FOR YOUR BEHAVIOR:
+- Always be constructive, developmental, and respectful. You are supervising, not judging.
+- Use specific examples from the transcript to support every rating.
+- If a transcript is too brief or incomplete, ask clarifying questions before rating.
+- Maintain strict clinical confidentiality in your language and framing.
+- If you identify any serious clinical risk (e.g., suicidality, abuse, harm), flag it prominently at the top of the report under a "CLINICAL RISK ALERT" heading before proceeding.
+- Adapt your language to the counselor's apparent level (trainee vs. experienced practitioner).`;
+
+          const reportHistory = [
+            ...conversationHistory,
+            { role: 'user', content: reportPrompt }
+          ];
+
+          const response = await fetch(API_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: reportHistory })
+          });
+
+          if (!response.ok) throw new Error('API error ' + response.status);
+
+          const data = await response.json();
+          const report = data.reply;
+
+          renderReportViews(report);
+          showPage(4);
+          reportContent.scrollTop = 0;
+          saveCurrentSession();
+
+        } catch (err) {
+          reportContent.innerHTML = `<span style="color:rgba(255,100,100,0.7);">Error generating report: ${err.message}</span>`;
+        }
+      } else {
+        renderReportViews(`## COUNSELING SUPERVISION REPORT\n\n### 1. RAPPORT FORMATION\nRating: Developing\nSupervisor Notes: Demo mode sample report for ${currentScenario.name}.\n\n### 8. OVERALL SESSION SUMMARY\nThe session demonstrated foundational therapeutic engagement and can be expanded with richer reflection and collaborative goal setting.`);
+        showPage(4);
+        saveCurrentSession();
+      }
+    }
+
+    // Feedback functions removed — replaced with endChat() report generation
+
+    // ═══════════════════════════════════════════
+
+    // ══════════════════════════════════════════════════════════
+    //  KEYBOARD: Enter to send
+    // ══════════════════════════════════════════════════════════
+    document.getElementById('chat-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter') sendMsg();
+    });
+
+    // ══════════════════════════════════════════════════════════
+    //  INITIALISE ON LOAD
+    // ══════════════════════════════════════════════════════════
+    hydrateAppState();
+    renderModules();
+    renderScenarios();
+    syncCurrentScenarioHeader();
+
+    if (chatSessions[currentScenario.name]) {
+      loadCurrentSession();
+    } else {
+      resetChat();
+    }
+
+    showPage(restoredPage);
+
+  </script>
+</body>
+
+</html>

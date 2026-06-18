@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 — Opening Sessions & Setting Up for Success — The Counseling Compass</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Lato:wght@300;400;700&family=Dancing+Script:wght@600&family=Space+Mono:wght@400;700&display=swap');
+
+  :root {
+    --cream: #FDF8F0;
+    --warm-white: #FFFDF9;
+    --deep-teal: #1B5E6E;
+    --teal: #2A8099;
+    --light-teal: #C8E6EE;
+    --sage: #7BAD8A;
+    --light-sage: #D6EADB;
+    --coral: #E8735A;
+    --light-coral: #FAE0DA;
+    --gold: #D4A843;
+    --light-gold: #F9F0D8;
+    --plum: #6B3A6E;
+    --light-plum: #E8D4EA;
+    --charcoal: #2C2C2C;
+    --medium-gray: #6B7280;
+    --border: #E5DDD0;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--cream);
+    color: var(--charcoal);
+    line-height: 1.75;
+  }
+
+  /* ======================== COVER PAGE ======================== */
+  .cover {
+    min-height: 100vh;
+    background: linear-gradient(145deg, #1B5E6E 0%, #0D3D4A 40%, #1B3A5E 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 60px 40px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: -100px;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(212,168,67,0.15) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(42,128,153,0.2) 0%, transparent 70%);
+    border-radius: 50%;
+  }
+
+  .cover-badge {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 24px;
+    border: 1px solid rgba(212,168,67,0.4);
+    padding: 8px 20px;
+    border-radius: 30px;
+  }
+
+  .cover-compass {
+    font-size: 90px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 20px rgba(212,168,67,0.4));
+  }
+
+  .cover h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 56px;
+    font-weight: 900;
+    color: #fff;
+    line-height: 1.15;
+    margin-bottom: 16px;
+    text-shadow: 0 2px 20px rgba(0,0,0,0.3);
+  }
+
+  .cover h1 span {
+    color: var(--gold);
+    font-style: italic;
+  }
+
+  .cover-subtitle {
+    font-family: 'Dancing Script', cursive;
+    font-size: 26px;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 40px;
+  }
+
+  .cover-divider {
+    width: 80px;
+    height: 3px;
+    background: linear-gradient(to right, transparent, var(--gold), transparent);
+    margin: 0 auto 40px;
+  }
+
+  .cover-modules {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 700px;
+  }
+
+  .cover-mod {
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.9);
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-family: 'Space Mono', monospace;
+    backdrop-filter: blur(10px);
+  }
+
+  .cover-footer {
+    position: absolute;
+    bottom: 30px;
+    font-size: 12px;
+    color: rgba(255,255,255,0.4);
+    letter-spacing: 2px;
+  }
+
+  /* ======================== TOC ======================== */
+  .toc-page {
+    min-height: 100vh;
+    background: var(--warm-white);
+    padding: 80px 60px;
+    border-top: 6px solid var(--deep-teal);
+  }
+
+  .toc-header {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: var(--deep-teal);
+    margin-bottom: 50px;
+    text-align: center;
+  }
+
+  .toc-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  .toc-card {
+    border-radius: 16px;
+    padding: 28px;
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .toc-card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+
+  .toc-card.m1 { background: linear-gradient(135deg, #C8E6EE, #E8F4F8); }
+  .toc-card.m2 { background: linear-gradient(135deg, #D6EADB, #EAF4EC); }
+  .toc-card.m3 { background: linear-gradient(135deg, #FAE0DA, #FDF0EC); }
+  .toc-card.m4 { background: linear-gradient(135deg, #F9F0D8, #FDF8EC); }
+  .toc-card.m5 { background: linear-gradient(135deg, #E8D4EA, #F4EAF5); }
+  .toc-card.m6 { background: linear-gradient(135deg, #D0E8E0, #E8F4EF); }
+
+  .toc-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.3;
+    min-width: 60px;
+  }
+  .toc-card.m1 .toc-num { color: var(--deep-teal); }
+  .toc-card.m2 .toc-num { color: var(--sage); }
+  .toc-card.m3 .toc-num { color: var(--coral); }
+  .toc-card.m4 .toc-num { color: var(--gold); }
+  .toc-card.m5 .toc-num { color: var(--plum); }
+  .toc-card.m6 .toc-num { color: #2E8B57; }
+
+  .toc-text h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--charcoal);
+  }
+  .toc-text p { font-size: 13px; color: var(--medium-gray); line-height: 1.5; }
+
+  /* ======================== MODULE SECTIONS ======================== */
+  .module {
+    padding: 80px 60px;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .module-break {
+    height: 8px;
+    background: linear-gradient(to right, var(--deep-teal), var(--teal), var(--sage));
+  }
+  .module-break.m2 { background: linear-gradient(to right, #3D8B57, var(--sage), #7BC4A0); }
+  .module-break.m3 { background: linear-gradient(to right, var(--coral), #E89A80, #F5C0A8); }
+  .module-break.m4 { background: linear-gradient(to right, var(--gold), #E8C060, #F5DC90); }
+  .module-break.m5 { background: linear-gradient(to right, var(--plum), #9B60A0, #C09AC5); }
+  .module-break.m6 { background: linear-gradient(to right, #1B7A50, #2E8B57, #50C878); }
+
+  .module-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+    margin-bottom: 50px;
+    padding: 40px;
+    border-radius: 20px;
+    background: linear-gradient(135deg, #1B5E6E08, #2A809915);
+    border-left: 5px solid var(--deep-teal);
+  }
+
+  .module-header.m2 { border-color: var(--sage); background: linear-gradient(135deg, #7BAD8A08, #3D8B5715); }
+  .module-header.m3 { border-color: var(--coral); background: linear-gradient(135deg, #E8735A08, #F5A08015); }
+  .module-header.m4 { border-color: var(--gold); background: linear-gradient(135deg, #D4A84308, #E8C06015); }
+  .module-header.m5 { border-color: var(--plum); background: linear-gradient(135deg, #6B3A6E08, #9B60A015); }
+  .module-header.m6 { border-color: #2E8B57; background: linear-gradient(135deg, #2E8B5708, #50C87815); }
+
+  .module-icon { font-size: 70px; min-width: 80px; }
+
+  .module-header-text .module-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--teal);
+    margin-bottom: 8px;
+  }
+  .module-header.m2 .module-label { color: var(--sage); }
+  .module-header.m3 .module-label { color: var(--coral); }
+  .module-header.m4 .module-label { color: var(--gold); }
+  .module-header.m5 .module-label { color: var(--plum); }
+  .module-header.m6 .module-label { color: #2E8B57; }
+
+  .module-header-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 900;
+    color: var(--charcoal);
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .module-header-text p {
+    font-size: 16px;
+    color: var(--medium-gray);
+    max-width: 560px;
+  }
+
+  /* ======================== CONTENT BLOCKS ======================== */
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--deep-teal);
+    margin: 50px 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--light-teal);
+  }
+  .section-title.sage { color: var(--sage); border-color: var(--light-sage); }
+  .section-title.coral { color: var(--coral); border-color: var(--light-coral); }
+  .section-title.gold { color: var(--gold); border-color: var(--light-gold); }
+  .section-title.plum { color: var(--plum); border-color: var(--light-plum); }
+  .section-title.green { color: #2E8B57; border-color: #D0E8D8; }
+
+  p { margin-bottom: 16px; font-size: 16px; line-height: 1.8; }
+
+  /* ======================== CALLOUT BOXES ======================== */
+  .callout {
+    border-radius: 14px;
+    padding: 24px 28px;
+    margin: 30px 0;
+    position: relative;
+  }
+
+  .callout-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  .callout h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+
+  .callout p { margin-bottom: 0; font-size: 15px; }
+
+  .callout.tip {
+    background: var(--light-teal);
+    border-left: 4px solid var(--teal);
+  }
+  .callout.tip h4 { color: var(--deep-teal); }
+
+  .callout.story {
+    background: var(--light-gold);
+    border-left: 4px solid var(--gold);
+  }
+  .callout.story h4 { color: #8B6914; }
+
+  .callout.warning {
+    background: var(--light-coral);
+    border-left: 4px solid var(--coral);
+  }
+  .callout.warning h4 { color: #8B3D28; }
+
+  .callout.insight {
+    background: var(--light-plum);
+    border-left: 4px solid var(--plum);
+  }
+  .callout.insight h4 { color: var(--plum); }
+
+  .callout.quote {
+    background: linear-gradient(135deg, #2C2C2C, #404040);
+    border: none;
+    border-left: 4px solid var(--gold);
+    color: white;
+  }
+  .callout.quote h4 { color: var(--gold); }
+  .callout.quote p { color: rgba(255,255,255,0.9); }
+
+  .callout.green-tip {
+    background: var(--light-sage);
+    border-left: 4px solid var(--sage);
+  }
+  .callout.green-tip h4 { color: #3D6B4F; }
+
+  /* ======================== COMIC BOXES ======================== */
+  .comic-panel {
+    border: 3px solid var(--charcoal);
+    border-radius: 16px;
+    padding: 28px;
+    margin: 30px 0;
+    background: white;
+    position: relative;
+    box-shadow: 4px 4px 0 var(--charcoal);
+  }
+
+  .comic-panel::before {
+    content: '💬 REAL LIFE SCENARIO';
+    position: absolute;
+    top: -14px;
+    left: 20px;
+    background: var(--coral);
+    color: white;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 700;
+    letter-spacing: 1px;
+  }
+
+  .comic-dialogue { margin: 14px 0; }
+  .comic-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 4px;
+    display: block;
+  }
+  .comic-label.client { color: var(--coral); }
+  .comic-label.counselor { color: var(--deep-teal); }
+
+  .comic-bubble {
+    padding: 12px 18px;
+    border-radius: 12px;
+    font-size: 15px;
+    max-width: 85%;
+    line-height: 1.6;
+  }
+  .comic-bubble.client {
+    background: #FFF3F0;
+    border: 2px solid var(--light-coral);
+    margin-left: auto;
+  }
+  .comic-bubble.counselor {
+    background: #EFF9FC;
+    border: 2px solid var(--light-teal);
+  }
+
+  /* ======================== DIAGRAMS ======================== */
+  .diagram-box {
+    background: white;
+    border-radius: 16px;
+    padding: 40px;
+    margin: 30px 0;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+  }
+
+  .diagram-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    font-weight: 700;
+    text-align: center;
+    color: var(--charcoal);
+    margin-bottom: 30px;
+  }
+
+  /* Pyramid diagram */
+  .pyramid {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .pyramid-level {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+    color: white;
+    transition: all 0.3s;
+  }
+  .pyramid-level:hover { transform: scale(1.02); }
+
+  /* Cycle diagram */
+  .cycle-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .cycle-item {
+    text-align: center;
+    padding: 20px;
+    border-radius: 12px;
+    background: var(--cream);
+    border: 2px solid var(--border);
+    position: relative;
+  }
+
+  .cycle-item .step-num {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-weight: 700;
+    font-size: 14px;
+    margin: 0 auto 12px;
+    color: white;
+  }
+
+  .cycle-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .cycle-item p { font-size: 12px; color: var(--medium-gray); margin: 0; }
+
+  /* Comparison table */
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-size: 15px;
+  }
+
+  .compare-table th {
+    padding: 14px 18px;
+    text-align: left;
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+  }
+
+  .compare-table td {
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .compare-table tr:last-child td { border-bottom: none; }
+  .compare-table tr:hover td { background: var(--cream); }
+
+  .compare-table th:first-child { background: var(--light-coral); border-radius: 10px 0 0 0; }
+  .compare-table th:last-child { background: var(--light-teal); border-radius: 0 10px 0 0; }
+
+  /* Skills grid */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin: 20px 0;
+  }
+
+  .skill-card {
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    border: 2px solid var(--border);
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .skill-card:hover { transform: translateY(-3px); }
+
+  .skill-card .skill-icon { font-size: 36px; margin-bottom: 12px; display: block; }
+  .skill-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--charcoal);
+  }
+  .skill-card p { font-size: 14px; color: var(--medium-gray); margin: 0; line-height: 1.6; }
+
+  /* Checklist */
+  .checklist {
+    list-style: none;
+    margin: 16px 0;
+  }
+
+  .checklist li {
+    padding: 10px 14px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    margin-bottom: 6px;
+    line-height: 1.5;
+  }
+  .checklist li:nth-child(odd) { background: rgba(0,0,0,0.02); }
+
+  .check-icon { font-size: 18px; min-width: 24px; margin-top: 1px; }
+
+  /* Chart/stats blocks */
+  .stat-row {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+  }
+
+  .stat-card {
+    flex: 1;
+    background: white;
+    border-radius: 14px;
+    padding: 24px;
+    text-align: center;
+    border: 2px solid var(--border);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+  }
+
+  .stat-card .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    font-weight: 900;
+    display: block;
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .stat-card p { font-size: 13px; color: var(--medium-gray); margin: 0; }
+
+  /* Ethics code card */
+  .ethics-card {
+    border-radius: 14px;
+    padding: 24px;
+    margin: 16px 0;
+    border: 2px solid;
+    display: grid;
+    grid-template-columns: 50px 1fr;
+    gap: 18px;
+    align-items: start;
+  }
+
+  .ethics-card .e-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 900;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .ethics-card h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .ethics-card p { font-size: 14px; margin: 0; color: var(--medium-gray); }
+
+  /* Session timeline */
+  .timeline {
+    position: relative;
+    padding-left: 50px;
+    margin: 20px 0;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(to bottom, var(--teal), var(--sage), var(--gold));
+    border-radius: 3px;
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 28px;
+    padding: 20px 24px;
+    background: white;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  }
+
+  .timeline-item::before {
+    content: attr(data-num);
+    position: absolute;
+    left: -40px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    font-weight: 700;
+    color: white;
+    background: var(--teal);
+  }
+
+  .timeline-item h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+
+  .timeline-item .time-tag {
+    display: inline-block;
+    background: var(--light-teal);
+    color: var(--deep-teal);
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    padding: 3px 10px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+
+  .timeline-item p { font-size: 14px; margin: 0; color: var(--medium-gray); }
+
+  /* Wisdom cards for module 6 */
+  .wisdom-card {
+    background: white;
+    border-radius: 20px;
+    padding: 32px;
+    margin: 24px 0;
+    position: relative;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.08);
+    border: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .wisdom-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    background: linear-gradient(to right, #2E8B57, #50C878, #90EE90);
+  }
+
+  .wisdom-author {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .wisdom-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    background: var(--light-sage);
+  }
+
+  .wisdom-author h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+  }
+
+  .wisdom-author p { font-size: 13px; color: var(--medium-gray); margin: 0; }
+
+  blockquote {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-style: italic;
+    color: var(--charcoal);
+    border-left: 3px solid var(--gold);
+    padding: 16px 24px;
+    margin: 20px 0;
+    background: var(--light-gold);
+    border-radius: 0 8px 8px 0;
+    line-height: 1.6;
+  }
+
+  /* SOAP note box */
+  .soap-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4px;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 2px solid var(--border);
+    margin: 20px 0;
+  }
+
+  .soap-cell {
+    padding: 24px;
+    background: white;
+  }
+
+  .soap-cell:nth-child(1) { background: #EFF9FC; }
+  .soap-cell:nth-child(2) { background: #F0F9EF; }
+  .soap-cell:nth-child(3) { background: #FDF8EC; }
+  .soap-cell:nth-child(4) { background: #F9F0F9; }
+
+  .soap-letter {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 8px;
+    opacity: 0.4;
+  }
+
+  .soap-cell h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .soap-cell p { font-size: 13px; color: var(--medium-gray); margin: 0; }
+
+  /* Module nav */
+  .module-nav {
+    display: flex;
+    justify-content: space-between;
+    padding: 30px 0;
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+
+  .nav-btn {
+    background: var(--cream);
+    border: 2px solid var(--border);
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--charcoal);
+    text-decoration: none;
+  }
+
+  .page-divider {
+    text-align: center;
+    color: var(--border);
+    margin: 50px 0;
+    font-size: 24px;
+    letter-spacing: 8px;
+  }
+
+  .highlight-box {
+    background: var(--deep-teal);
+    color: white;
+    border-radius: 14px;
+    padding: 28px 32px;
+    margin: 30px 0;
+  }
+
+  .highlight-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--gold);
+  }
+
+  .highlight-box p { color: rgba(255,255,255,0.9); margin: 0; font-size: 15px; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .cover h1 { font-size: 36px; }
+    .toc-grid { grid-template-columns: 1fr; }
+    .module { padding: 40px 24px; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .stat-row { flex-direction: column; }
+    .soap-box { grid-template-columns: 1fr; }
+    .cycle-grid { grid-template-columns: 1fr; }
+    .module-header { flex-direction: column; gap: 16px; }
+    .module-icon { font-size: 50px; }
+  }
+</style>
+
+</head>
+<body>
+<nav style="background:#1B5E6E;padding:16px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,0.3);">
+  <a href="handbook.html" style="color:#D4A843;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;text-decoration:none;text-transform:uppercase;">🧭 Handbook Home</a>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;">
+    <a href="module1.html" style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border-radius:4px;text-decoration:none;background:rgba(255,255,255,0.08);">01</a>
+    <a href="module2.html" style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border-radius:4px;text-decoration:none;background:rgba(255,255,255,0.08);">02</a>
+    <a href="module3.html" style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border-radius:4px;text-decoration:none;background:rgba(255,255,255,0.08);">03</a>
+    <a href="module4.html" style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border-radius:4px;text-decoration:none;background:rgba(255,255,255,0.08);">04</a>
+    <a href="module5.html" style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border-radius:4px;text-decoration:none;background:rgba(255,255,255,0.08);">05</a>
+    <a href="module6.html" style="color:rgba(255,255,255,0.7);font-family:'Space Mono',monospace;font-size:11px;padding:4px 10px;border-radius:4px;text-decoration:none;background:rgba(255,255,255,0.08);">06</a>
+  </div>
+</nav>
+<div class="module-break m5" id="module5"></div>
+
+<!-- ==================== MODULE 5 ==================== -->
+<div class="module">
+  <div class="module-header m5">
+    <div class="module-icon">🚪</div>
+    <div class="module-header-text">
+      <div class="module-label">Module 05 · The Gateway</div>
+      <h2>Opening Sessions & Setting Up for Success</h2>
+      <p>The first session is not just the beginning — it IS the beginning of healing. How you open the door determines what walks through it.</p>
+    </div>
+  </div>
+
+  <div class="callout insight">
+    <span class="callout-icon">🔮</span>
+    <h4>The First Seven Minutes</h4>
+    <p>Research shows that clients decide whether they will return for a second session largely within the first 7-10 minutes of the first session. Everything you do in that window matters enormously.</p>
+  </div>
+
+  <h3 class="section-title plum">Setting Up the Physical Space</h3>
+
+  <p>Before your client ever arrives, the room is already speaking. What is it saying?</p>
+
+  <div class="skills-grid">
+    <div class="skill-card" style="border-color: var(--light-plum)">
+      <span class="skill-icon">🪑</span>
+      <h4>Seating Arrangement</h4>
+      <p>Two chairs at a slight angle to each other — not directly face-to-face (too confrontational) and not side by side (too casual). A small table between is optional but gives clients somewhere to put a tissue or water. Avoid having the counselor behind a desk — it creates power imbalance.</p>
+    </div>
+    <div class="skill-card" style="border-color: var(--light-plum)">
+      <span class="skill-icon">🌿</span>
+      <h4>The Environment</h4>
+      <p>Neutral, calming colors. Natural light if possible. A plant or two — living things communicate life and calm. Avoid clutter. Avoid anything overly personal (family photos, political posters). The room should feel like it belongs to no one — and therefore can belong to the client.</p>
+    </div>
+    <div class="skill-card" style="border-color: var(--light-plum)">
+      <span class="skill-icon">🔇</span>
+      <h4>Privacy & Sound</h4>
+      <p>Soundproofing matters — clients must know they cannot be heard outside. A white noise machine outside the door is a practical and powerful way to establish this. Lock the door if possible. Interruptions destroy the container.</p>
+    </div>
+    <div class="skill-card" style="border-color: var(--light-plum)">
+      <span class="skill-icon">🌡️</span>
+      <h4>Comfort Essentials</h4>
+      <p>Have water available. Tissues within reach but not placed too obviously (normalizes crying without anticipating it intrusively). Neutral temperature. A clock visible to you but not directly in client's eyeline (so your time-checks are discreet).</p>
+    </div>
+  </div>
+
+  <div class="callout story">
+    <span class="callout-icon">📖</span>
+    <h4>Field Story: The Chair That Changed Everything</h4>
+    <p>A colleague once switched from sitting across a desk from clients to placing two equal chairs in a corner of the room at a gentle angle. "Within one session, people started going deeper faster," she told me. "The desk was a wall I didn't know I was hiding behind." The room is a therapeutic tool. Use it intentionally.</p>
+  </div>
+
+  <h3 class="section-title plum">The Intake Process — Before You Even Begin Counseling</h3>
+
+  <div class="timeline">
+    <div class="timeline-item" data-num="1">
+      <span class="time-tag">Pre-Session</span>
+      <h4>Intake Form / Referral Information</h4>
+      <p>Collect basic biographical information, the presenting concern, and any relevant history. Crucially: read it before the client arrives, but don't let it replace your curiosity. Every person is more than their paperwork.</p>
+    </div>
+    <div class="timeline-item" data-num="2">
+      <span class="time-tag">First 2 mins</span>
+      <h4>The Welcome</h4>
+      <p>Greet warmly by name. Offer water. Let them settle. Don't dive into questions the moment they sit down. Let the first minute simply be: "You are welcome here."</p>
+    </div>
+    <div class="timeline-item" data-num="3">
+      <span class="time-tag">Mins 3–8</span>
+      <h4>Orientation & Contracting</h4>
+      <p>Explain how counseling works, what to expect, confidentiality and its limits, session structure, and your role. Keep it conversational — not like a legal briefing. Then invite: "Do you have any questions about any of this before we begin?"</p>
+    </div>
+    <div class="timeline-item" data-num="4">
+      <span class="time-tag">Mins 8–40</span>
+      <h4>The Exploration</h4>
+      <p>Open with a gentle, wide question. "What brings you here today?" OR "What's been on your mind that led you to make this appointment?" Allow them to lead. Follow with curiosity.</p>
+    </div>
+    <div class="timeline-item" data-num="5">
+      <span class="time-tag">Mins 40–50</span>
+      <h4>Closing & Planning</h4>
+      <p>Summarize what you've heard, acknowledge their courage, and discuss next steps — whether that's scheduling the next session, any immediate safety concerns, or simply naming what emerged.</p>
+    </div>
+  </div>
+
+  <h3 class="section-title plum">How to Open the First Session — Word for Word</h3>
+
+  <p>Many new counselors freeze at this moment. Here are actual opening scripts — adapt them to your natural voice:</p>
+
+  <div class="callout tip">
+    <span class="callout-icon">🗣️</span>
+    <h4>Opening Script A — Warm and Relational</h4>
+    <p>"Welcome, [Name]. I'm really glad you're here. Take a moment to settle in — this space is for you. Before we start, I want to briefly explain how I work and what you can expect, and then I really want to hear from you. Sound okay?"</p>
+  </div>
+
+  <div class="callout green-tip">
+    <span class="callout-icon">🗣️</span>
+    <h4>Opening Script B — For Community/Lay Settings</h4>
+    <p>"Thank you for coming in. I know it's not always easy to take this step, and I want you to know there's no pressure here. We can go at whatever pace feels right for you. Can I start by asking — what's been going on that brought you here today?"</p>
+  </div>
+
+  <div class="callout insight">
+    <span class="callout-icon">🗣️</span>
+    <h4>Opening Script C — When Client Seems Nervous</h4>
+    <p>"I notice you might be feeling a little uncertain about being here — and that's completely normal. A lot of people feel that way at first. There's no 'right' way to do this. You can't say the wrong thing. Just... tell me what's on your mind."</p>
+  </div>
+
+  <h3 class="section-title plum">The Therapeutic Contract</h3>
+
+  <p>A contract in counseling is not a legally binding document (though a written consent form is good practice). It is a shared understanding of the terms of your work together.</p>
+
+  <div class="diagram-box">
+    <div class="diagram-title">📋 What the Therapeutic Contract Covers</div>
+    <div class="cycle-grid">
+      <div class="cycle-item" style="border-color: var(--plum)">
+        <div class="step-num" style="background:var(--plum)">1</div>
+        <h4>Purpose</h4>
+        <p>Why are we here? What are we working toward together?</p>
+      </div>
+      <div class="cycle-item" style="border-color: var(--plum)">
+        <div class="step-num" style="background:var(--plum)">2</div>
+        <h4>Process</h4>
+        <p>How will we work? How often? For how long?</p>
+      </div>
+      <div class="cycle-item" style="border-color: var(--plum)">
+        <div class="step-num" style="background:var(--plum)">3</div>
+        <h4>Boundaries</h4>
+        <p>What are the boundaries of this relationship? Communication between sessions?</p>
+      </div>
+      <div class="cycle-item" style="border-color: var(--plum)">
+        <div class="step-num" style="background:var(--plum)">4</div>
+        <h4>Confidentiality</h4>
+        <p>What stays here? What must be shared and why?</p>
+      </div>
+      <div class="cycle-item" style="border-color: var(--plum)">
+        <div class="step-num" style="background:var(--plum)">5</div>
+        <h4>Mutual Expectations</h4>
+        <p>What can the client expect of you? What do you need from them?</p>
+      </div>
+      <div class="cycle-item" style="border-color: var(--plum)">
+        <div class="step-num" style="background:var(--plum)">6</div>
+        <h4>Ending</h4>
+        <p>We will discuss ending counseling collaboratively when goals are reached or needs change</p>
+      </div>
+    </div>
+  </div>
+
+  <h3 class="section-title plum">Risk Assessment in the First Session</h3>
+
+  <p>Always assess for risk in the first session — not in a clinical, detached way, but woven naturally into the conversation. Key areas to assess:</p>
+
+  <ul class="checklist">
+    <li><span class="check-icon">🔴</span><strong>Suicidal ideation</strong> — Ask directly: "Have you had any thoughts of hurting yourself or ending your life?" Asking does not plant the idea; it opens a door.</li>
+    <li><span class="check-icon">🟠</span><strong>Self-harm</strong> — "Do you have any ways of coping that might be harmful to your body?"</li>
+    <li><span class="check-icon">🟡</span><strong>Risk to others</strong> — Any thoughts of harming someone else?</li>
+    <li><span class="check-icon">🟢</span><strong>Support system</strong> — Who else is in this person's life? Are they isolated?</li>
+    <li><span class="check-icon">🔵</span><strong>Previous history</strong> — Past episodes, hospitalizations, other professional support?</li>
+  </ul>
+
+  <div class="callout warning">
+    <span class="callout-icon">🚨</span>
+    <h4>The Safety Plan — Always Have One Ready</h4>
+    <p>If any risk is identified, don't end the session without a concrete safety plan: Who can the client call? What are their warning signs? What are their reasons to stay safe? What is the crisis line number? Document everything. Follow your organization's protocol without exception.</p>
+  </div>
+
+  <h3 class="section-title plum">Managing Your Own Nerves as a New Counselor</h3>
+
+  <div class="callout story">
+    <span class="callout-icon">😅</span>
+    <h4>Let's Be Honest for a Moment</h4>
+    <p>Your first 20 sessions will probably feel terrifying. You'll worry you said the wrong thing. You'll replay conversations at 2am. You'll wonder if you're cut out for this. That is completely normal. In fact, that worry — that caring about whether you did right by your client — is one of the hallmarks of a good counselor. Indifference would be the red flag. Use supervision for those 2am replays. That's exactly what it's for.</p>
+  </div>
+
+  <ul class="checklist">
+    <li><span class="check-icon">🧘</span>Take three slow breaths before your client enters — regulate your own nervous system first</li>
+    <li><span class="check-icon">📝</span>Have a session structure in your mind (not a script, but a loose map)</li>
+    <li><span class="check-icon">🤝</span>Remember: your presence is the intervention, not your words</li>
+    <li><span class="check-icon">💬</span>It's okay to say "That's an important question — let me think about that for a moment"</li>
+    <li><span class="check-icon">🔄</span>Debrief after each session — in writing or with a supervisor</li>
+  </ul>
+
+  <div class="module-nav">
+    <a class="nav-btn" href="module4.html">← Module 4</a>
+    <a class="nav-btn" href="module6.html">Next: From the Field →</a>
+  </div>
+</div>
+
+
+<div style="background:#2C2C2C;color:rgba(255,255,255,0.5);text-align:center;padding:40px;font-family:'Space Mono',monospace;font-size:12px;letter-spacing:2px;">
+  THE COUNSELING COMPASS · A HANDBOOK FOR EMERGING MENTAL HEALTH PROFESSIONALS<br>
+  <span style="color:#D4A843;margin-top:8px;display:block;">🧭 Project MHTAI · Sangath</span>
+</div>
+</body>
+</html>
